@@ -79,11 +79,14 @@ const COMPATIBLE_CARDS = [
   // Core Lovelace
   { yaml: 'tile', name: 'Tile Card', category: 'core', desc: 'Native icon tiles with inline features, color accents, and live timer countdowns.' },
   { yaml: 'entities', name: 'Entities Card', category: 'core', desc: 'Multi-row entity list with interactive toggles, states, and secondary info.' },
+  { yaml: 'entity-filter', name: 'Entity Filter Card', category: 'core', desc: 'Displays only entities matching configured state filters.' },
   { yaml: 'entity', name: 'Entity & Statistic', category: 'core', desc: 'Big-number hero state and long-term recorder statistics.' },
+  { yaml: 'sensor', name: 'Sensor Graph Card', category: 'core', desc: 'Live sensor reading with inline Swift Charts sparkline history.' },
   { yaml: 'button', name: 'Button Card', category: 'core', desc: 'Large tactile Apple TV action buttons with tap & hold actions.' },
   { yaml: 'thermostat', name: 'Thermostat Dial', category: 'core', desc: 'Interactive climate dial with target temperature, HVAC mode, and presets.' },
   { yaml: 'light', name: 'Light Card', category: 'core', desc: 'Circular brightness arc with one-tap toggle and More Info color controls.' },
-  { yaml: 'media-control', name: 'Media Control', category: 'core', desc: 'Artwork-tinted media card with transport, power, and volume controls.' },
+  { yaml: 'humidifier', name: 'Humidifier Card', category: 'core', desc: 'Target humidity control and mode toggle for humidifier entities.' },
+  { yaml: 'media-control', name: 'Media Control', category: 'core', desc: 'Cover-art tinted media card with transport, power, and volume controls.' },
   { yaml: 'weather-forecast', name: 'Weather Forecast', category: 'weather', desc: 'Current conditions with daily, hourly, and day/night forecasts.' },
   { yaml: 'gauge', name: 'Gauge Card', category: 'core', desc: 'Color-segmented circular arc gauge with severity thresholds.' },
   { yaml: 'glance', name: 'Glance Card', category: 'core', desc: 'Compact multi-column status overview for sensors and switches.' },
@@ -92,15 +95,17 @@ const COMPATIBLE_CARDS = [
   { yaml: 'picture-entity', name: 'Picture / Picture Entity', category: 'cameras', desc: 'Live camera snapshots and authenticated Home Assistant artwork.' },
   { yaml: 'picture-glance', name: 'Picture Glance / Elements', category: 'cameras', desc: 'Live camera or photo background with interactive overlay controls.' },
   { yaml: 'history-graph', name: 'History & Statistics Graph', category: 'core', desc: 'Native Swift Charts time-series lines and state timelines.' },
-  { yaml: 'alarm-panel', name: 'Alarm Panel', category: 'core', desc: 'Protected arm/disarm controls with optional Guest-Room guard.' },
-  { yaml: 'markdown', name: 'Markdown & Webpage', category: 'core', desc: 'Rich formatted Markdown with live Jinja2 template rendering.' },
-  { yaml: 'calendar', name: 'Calendar Card', category: 'core', desc: 'Upcoming Home Assistant calendar events formatted for 10-foot reading.' },
+  { yaml: 'alarm-panel', name: 'Alarm Panel', category: 'core', desc: 'Protected arm/disarm controls with Guest-Room security guard.' },
+  { yaml: 'markdown', name: 'Markdown Card', category: 'core', desc: 'Formatted Markdown with live Jinja2 template evaluation and inline images.' },
+  { yaml: 'logbook', name: 'Logbook Card', category: 'core', desc: 'Recent state-change activity feed for selected entities.' },
+  { yaml: 'calendar', name: 'Calendar & Atomic Calendar', category: 'core', desc: 'Upcoming calendar events (including custom:atomic-calendar-revive) formatted for TV.' },
   { yaml: 'todo-list', name: 'To-Do & Shopping List', category: 'core', desc: 'Interactive checklists synced live with Home Assistant.' },
   { yaml: 'map', name: 'Map & Zone Card', category: 'core', desc: 'Native MapKit view plotting tracked persons and zones.' },
-  { yaml: 'grid / stacks', name: 'Grid, Stacks & Conditional', category: 'core', desc: 'Full support for horizontal/vertical stacks, grids, and visibility rules.' },
+  { yaml: 'plant-status', name: 'Plant Status Card', category: 'core', desc: 'Moisture, conductivity, illuminance, and temperature health summary.' },
+  { yaml: 'grid / stacks', name: 'Grid, Stacks & Conditional', category: 'core', desc: 'Full support for horizontal/vertical stacks, grids, state-switch, and visibility rules.' },
   { yaml: 'clock', name: 'Clock Card', category: 'core', desc: 'Crisp 10-foot living-room clock tile.' },
 
-  // Complete Mushroom Suite (16 Cards)
+  // Complete Mushroom Suite (17 Cards)
   { yaml: 'custom:mushroom-light-card', name: 'Mushroom Light', category: 'mushroom', desc: 'Soft-pill light tile with inline brightness and color temperature controls.' },
   { yaml: 'custom:mushroom-climate-card', name: 'Mushroom Climate', category: 'mushroom', desc: 'Compact thermostat card with HVAC mode pills.' },
   { yaml: 'custom:mushroom-entity-card', name: 'Mushroom Entity', category: 'mushroom', desc: 'Clean Mushroom status and toggle tile.' },
@@ -116,7 +121,8 @@ const COMPATIBLE_CARDS = [
   { yaml: 'custom:mushroom-humidifier-card', name: 'Mushroom Humidifier', category: 'mushroom', desc: 'Target humidity and mode controls.' },
   { yaml: 'custom:mushroom-number-card', name: 'Mushroom Number', category: 'mushroom', desc: 'Step controls for numeric helpers.' },
   { yaml: 'custom:mushroom-select-card', name: 'Mushroom Select', category: 'mushroom', desc: 'Option picker for input_select and select entities.' },
-  { yaml: 'custom:mushroom-title-card', name: 'Mushroom Title & Update', category: 'mushroom', desc: 'Templated section headers and firmware update cards.' },
+  { yaml: 'custom:mushroom-update-card', name: 'Mushroom Update', category: 'mushroom', desc: 'Installed vs latest firmware version status tile.' },
+  { yaml: 'custom:mushroom-title-card', name: 'Mushroom Title', category: 'mushroom', desc: 'Templated section headers and subtitles.' },
 
   // Energy & Power Flow
   { yaml: 'custom:power-flow-card-plus', name: 'Power Flow Card Plus', category: 'energy', desc: 'Animated live Watt flow conduits between Solar, Grid, Battery, and Home.' },
@@ -135,21 +141,21 @@ const COMPATIBLE_CARDS = [
 
   // Weather & Radar HACS
   { yaml: 'custom:clock-weather-card', name: 'Clock Weather & Platinum Weather', category: 'weather', desc: 'Live clock + multi-day temperature range forecast bars.' },
-  { yaml: 'custom:weather-radar-card', name: 'Weather Radar & Windy', category: 'weather', desc: 'Animated precipitation radar overlay.' },
+  { yaml: 'custom:weather-radar-card', name: 'Weather Radar & Windy', category: 'weather', desc: 'Precipitation radar map preview.' },
   { yaml: 'custom:hourly-weather', name: 'Hourly Weather & Weather Chart', category: 'weather', desc: 'Hour-by-hour forecast strip and temperature curve.' },
   { yaml: 'custom:windrose-card', name: 'Windrose & Compass Card', category: 'weather', desc: 'Directional wind speed and bearing compass.' },
   { yaml: 'custom:sun-card', name: 'Sun, Moon & Horizon Cards', category: 'weather', desc: 'Golden-hour solar horizon arc, elevation, and lunar phases.' },
   { yaml: 'custom:meteoalarm-card', name: 'MeteoAlarm & Blitzortung', category: 'weather', desc: 'Weather alerts and nearby lightning strike telemetry.' },
 
   // Community HACS Powerhouses
-  { yaml: 'custom:bubble-card', name: 'Bubble Card', category: 'hacs', desc: 'Pill buttons, sliders, sub-buttons, separators, horizontal stacks, and popups.' },
+  { yaml: 'custom:bubble-card', name: 'Bubble Card', category: 'hacs', desc: 'Pill buttons, sliders, sub-buttons, separators, and hash-triggered popups.' },
   { yaml: 'custom:button-card', name: 'Button Card (JS Templates)', category: 'hacs', desc: 'JavaScriptCore [[[ ... ]]] template evaluation, state blocks, and custom styles.' },
   { yaml: 'custom:auto-entities', name: 'Auto-Entities', category: 'hacs', desc: 'Live filter.include / exclude engine by domain, state, glob, area, and sort.' },
   { yaml: 'custom:apexcharts-card', name: 'ApexCharts & Mini Graph', category: 'hacs', desc: 'High-resolution multi-series Swift Charts line and bar graphs.' },
   { yaml: 'custom:vacuum-card', name: 'Vacuum Card', category: 'hacs', desc: 'Battery, fan speed menu, Start, Pause, Dock, and Locate controls.' },
   { yaml: 'custom:timer-bar-card', name: 'Timer Bar Card', category: 'hacs', desc: 'Live 1-second draining progress bar with Start/Pause/Cancel.' },
   { yaml: 'custom:battery-state-card', name: 'Battery State Card', category: 'hacs', desc: 'Lowest-first sorted battery health list with low-battery alerts.' },
-  { yaml: 'custom:trash-card', name: 'Trash & Atomic Calendar', category: 'hacs', desc: 'Color-coded waste pickup and agenda countdown badges.' },
+  { yaml: 'custom:trash-card', name: 'Trash & Garbage Collection', category: 'hacs', desc: 'Color-coded waste & recycling pickup countdown badges.' },
   { yaml: 'custom:room-summary-card', name: 'Room Summary Card', category: 'hacs', desc: 'Compact room tile with climate sensors and subview navigation.' },
   { yaml: 'custom:better-thermostat-ui-card', name: 'Better & Simple Thermostat', category: 'hacs', desc: 'Enhanced climate dial with preset mode selectors.' },
   { yaml: 'custom:bar-card', name: 'Bar Card & Stack-In-Card', category: 'hacs', desc: 'Horizontal level bars, layout-card, mod-card, and stack-in-card.' },
