@@ -230,179 +230,242 @@
       <div class="tv-stage mx-auto overflow-hidden rounded-[28px] p-2.5 sm:p-4">
         <div class="relative aspect-video w-full overflow-hidden rounded-[20px] bg-[#0B1016]">
 
-          <!-- SCREEN 1: LOVELACE DASHBOARD -->
+          <!-- SCREEN 1: AUTHENTIC HATV LOVELACE DASHBOARD -->
           <div data-screen-panel="dashboard" class="h-full w-full">
             <img data-real-screenshot alt="HASS TV Companion Lovelace Dashboard on Apple TV" class="hidden h-full w-full object-cover" />
-            <div data-interactive-ui class="relative flex h-full w-full flex-col justify-between overflow-hidden p-4 sm:p-7">
-              <img src="/images/ambient-alpine.jpg" alt="" aria-hidden="true" class="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-35" />
-              <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#090C10]/70 via-[#090C10]/55 to-[#090C10]/85"></div>
+            <div data-interactive-ui class="relative flex h-full w-full flex-col justify-between overflow-hidden p-4 sm:p-6">
+              <img src="/images/ambient-alpine.jpg" alt="" aria-hidden="true" class="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-30" />
+              <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#090C10]/75 via-[#090C10]/60 to-[#090C10]/90"></div>
 
-              <div class="relative flex items-center justify-between gap-3">
-                <div class="flex items-center gap-2">
-                  <span class="rounded-full bg-[#18BCF2] px-3.5 py-1 text-[11px] font-bold text-[#06121A]">Home</span>
-                  <span class="hidden rounded-full bg-white/[0.08] px-3 py-1 text-[11px] font-medium text-slate-200 backdrop-blur-md sm:inline">Climate</span>
-                  <span class="hidden rounded-full bg-white/[0.08] px-3 py-1 text-[11px] font-medium text-slate-200 backdrop-blur-md sm:inline">Security</span>
-                  <span class="hidden rounded-full bg-white/[0.08] px-3 py-1 text-[11px] font-medium text-slate-200 backdrop-blur-md md:inline">Media</span>
-                </div>
-                <div class="flex items-center gap-2 text-[11px] text-slate-200">
-                  <span class="rounded-full bg-emerald-500/20 px-2.5 py-1 font-semibold text-emerald-300 backdrop-blur-md">21.5°C Indoor</span>
-                  <span class="hidden rounded-full bg-white/[0.09] px-2.5 py-1 font-mono sm:inline">20:45</span>
+              <!-- Authentic tvOS 26 Floating Pill Tab Bar -->
+              <div class="relative flex justify-center">
+                <div class="inline-flex items-center gap-1 rounded-full border border-white/15 bg-white/[0.08] p-1 text-[10px] font-semibold text-slate-300 backdrop-blur-xl">
+                  <span class="rounded-full bg-white px-3 py-1 text-[#090C10]">Dashboards</span>
+                  <span class="hidden px-2.5 py-1 sm:inline">Areas</span>
+                  <span class="hidden px-2.5 py-1 sm:inline">Cameras</span>
+                  <span class="hidden px-2.5 py-1 sm:inline">Energy</span>
+                  <span class="hidden px-2.5 py-1 md:inline">Assist</span>
+                  <span class="hidden px-2.5 py-1 md:inline">Settings</span>
                 </div>
               </div>
 
-              <div class="relative my-auto grid grid-cols-2 gap-3 py-3 sm:grid-cols-3 sm:gap-4">
-                <button type="button" id="demo-light-toggle" aria-pressed="true" class="tv-tile cursor-pointer rounded-2xl p-3.5 text-left backdrop-blur-xl sm:p-4">
-                  <div class="flex items-center justify-between">
-                    <span id="demo-light-dot" class="h-3 w-3 rounded-full bg-ha-amber transition"></span>
-                    <span class="text-[10px] font-medium uppercase tracking-wider text-slate-400">Tap to toggle</span>
-                  </div>
-                  <p class="mt-3 text-sm font-semibold text-white">Living Ceiling</p>
-                  <p id="demo-light-status" class="mt-0.5 text-xs font-medium text-amber-300">On · 78%</p>
-                </button>
+              <!-- Real `haLovelaceTopBar` -->
+              <div class="relative mt-2 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-1.5">
+                  <span class="rounded-full bg-[#18BCF2] px-3 py-1 text-[10px] font-bold text-[#06121A]">Home</span>
+                  <span class="hidden rounded-full bg-white/[0.08] px-2.5 py-1 text-[10px] font-medium text-slate-200 sm:inline">Climate</span>
+                  <span class="hidden rounded-full bg-white/[0.08] px-2.5 py-1 text-[10px] font-medium text-slate-200 sm:inline">Security</span>
+                </div>
+                <div class="flex items-center gap-1.5 text-[10px] text-slate-200">
+                  <span class="rounded-full bg-[#18BCF2]/20 px-2.5 py-1 font-semibold text-[#4CD0FA]">Overview ▾</span>
+                  <span class="hidden rounded-full bg-white/[0.09] px-2 py-1 sm:inline">🌙</span>
+                  <span class="rounded-full bg-white/[0.09] px-2 py-1">•••</span>
+                </div>
+              </div>
 
-                <div class="tv-tile rounded-2xl p-3.5 backdrop-blur-xl sm:p-4">
-                  <div class="flex items-center justify-between">
-                    <span class="text-[10px] font-semibold uppercase tracking-wider text-orange-300">Heating</span>
-                    <span class="font-mono text-xs text-slate-300">21.4°</span>
+              <!-- Real 2-Section Lovelace Grid with HATVEntityTile Circular Icon Badges -->
+              <div class="relative my-auto grid grid-cols-1 gap-3 py-2 sm:grid-cols-2 sm:gap-4">
+                <!-- Section 1: Living Room -->
+                <div class="space-y-2">
+                  <p class="text-[9px] font-bold uppercase tracking-[0.14em] text-slate-400">Living Room</p>
+                  <div class="grid grid-cols-2 gap-2">
+                    <button type="button" id="demo-light-toggle" aria-pressed="true" class="tv-tile flex cursor-pointer items-center gap-2.5 rounded-2xl p-2.5 text-left backdrop-blur-xl">
+                      <span id="demo-light-dot" class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-ha-amber text-[#090C10] transition">
+                        <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24"><path d="M9 21h6v-1H9v1zm3-19C8.14 2 5 5.14 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.86-3.14-7-7-7z"/></svg>
+                      </span>
+                      <div class="min-w-0">
+                        <p class="truncate text-xs font-semibold text-white">Living Ceiling</p>
+                        <p id="demo-light-status" class="truncate text-[10px] font-medium text-amber-300">On · 78%</p>
+                      </div>
+                    </button>
+
+                    <div class="tv-tile flex items-center gap-2.5 rounded-2xl p-2.5 backdrop-blur-xl">
+                      <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-emerald-500/20 text-emerald-300">
+                        <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                      </span>
+                      <div class="min-w-0">
+                        <p class="truncate text-xs font-semibold text-white">Front Door</p>
+                        <p class="truncate text-[10px] font-medium text-emerald-300">Locked</p>
+                      </div>
+                    </div>
                   </div>
-                  <p class="mt-2 font-mono text-2xl font-bold text-white sm:text-3xl">22.0°C</p>
-                  <p class="mt-0.5 text-xs text-slate-300">Living Thermostat</p>
+
+                  <!-- Real MediaControlCardView -->
+                  <div class="tv-tile flex items-center justify-between gap-2 rounded-2xl p-3 backdrop-blur-xl">
+                    <div class="min-w-0">
+                      <p class="text-[9px] font-semibold uppercase tracking-wider text-[#4CD0FA]">Living Room Apple TV</p>
+                      <p class="truncate text-xs font-bold text-white">Severance · S2 E4</p>
+                      <p class="truncate text-[10px] text-slate-400">Apple TV+ · Vol 45%</p>
+                    </div>
+                    <div class="flex shrink-0 items-center gap-1.5">
+                      <span class="rounded-full bg-white/10 px-2 py-1 text-[10px] text-white">⏮</span>
+                      <span class="rounded-full bg-[#18BCF2] px-2.5 py-1 text-[10px] font-bold text-[#06121A]">⏸</span>
+                      <span class="rounded-full bg-white/10 px-2 py-1 text-[10px] text-white">⏭</span>
+                    </div>
+                  </div>
                 </div>
 
-                <div class="tv-tile rounded-2xl p-3.5 backdrop-blur-xl sm:p-4">
-                  <div class="flex items-center justify-between">
-                    <span class="text-[10px] font-semibold uppercase tracking-wider text-amber-300">Live Timer</span>
-                    <span class="h-2 w-2 rounded-full bg-amber-400"></span>
-                  </div>
-                  <p id="demo-timer-value" class="mt-2 font-mono text-2xl font-bold text-white sm:text-3xl">14:32</p>
-                  <p class="mt-0.5 text-xs text-slate-300">Kitchen Pasta Timer</p>
-                </div>
+                <!-- Section 2: Climate & Kitchen -->
+                <div class="hidden space-y-2 sm:block">
+                  <p class="text-[9px] font-bold uppercase tracking-[0.14em] text-slate-400">Climate &amp; Kitchen</p>
+                  <div class="grid grid-cols-2 gap-2">
+                    <div class="tv-tile flex items-center gap-2.5 rounded-2xl p-2.5 backdrop-blur-xl">
+                      <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-orange-500/20 text-orange-300">
+                        <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0a3 3 0 100 6 3 3 0 000-6z"/></svg>
+                      </span>
+                      <div class="min-w-0">
+                        <p class="truncate text-xs font-semibold text-white">Thermostat</p>
+                        <p class="truncate font-mono text-[10px] font-semibold text-orange-300">Heat · 22.0°C</p>
+                      </div>
+                    </div>
 
-                <div class="tv-tile rounded-2xl p-3.5 backdrop-blur-xl sm:p-4">
-                  <div class="flex items-center justify-between">
-                    <span class="rounded-md bg-emerald-500/20 px-2 py-0.5 text-[10px] font-semibold text-emerald-300">Locked</span>
-                    <span class="text-[10px] text-slate-400">Protected</span>
+                    <div class="tv-tile flex items-center gap-2.5 rounded-2xl p-2.5 backdrop-blur-xl">
+                      <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-amber-500/20 text-amber-300">
+                        <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                      </span>
+                      <div class="min-w-0">
+                        <p class="truncate text-xs font-semibold text-white">Pasta Timer</p>
+                        <p id="demo-timer-value" class="truncate font-mono text-[10px] font-bold text-amber-300">14:32</p>
+                      </div>
+                    </div>
                   </div>
-                  <p class="mt-3 text-sm font-semibold text-white">Front Door</p>
-                  <p class="mt-0.5 text-xs text-slate-300">Alarm Armed Home</p>
-                </div>
 
-                <div class="tv-tile col-span-1 rounded-2xl p-3.5 backdrop-blur-xl sm:col-span-2 sm:p-4">
-                  <div class="flex items-center justify-between gap-3">
+                  <!-- Weather Summary Tile -->
+                  <div class="tv-tile flex items-center justify-between rounded-2xl p-3 backdrop-blur-xl">
                     <div>
-                      <p class="text-[10px] font-semibold uppercase tracking-wider text-[#4CD0FA]">Now Playing · Living Room Apple TV</p>
-                      <p class="mt-1 text-sm font-bold text-white sm:text-base">Severance · S2 E4</p>
-                      <p class="text-xs text-slate-300">Apple TV+ · Volume 45%</p>
+                      <p class="text-[9px] font-semibold uppercase tracking-wider text-slate-400">Alpine Weather</p>
+                      <p class="text-xs font-bold text-white">16.5°C · Partly Cloudy</p>
+                      <p class="text-[10px] text-slate-400">Humidity 54% · Wind 12 km/h</p>
                     </div>
-                    <div class="hidden items-center gap-2 sm:flex">
-                      <span class="rounded-full bg-white/[0.10] px-3 py-1.5 text-xs font-semibold text-white">Prev</span>
-                      <span class="rounded-full bg-[#18BCF2] px-3.5 py-1.5 text-xs font-bold text-[#06121A]">Pause</span>
-                      <span class="rounded-full bg-white/[0.10] px-3 py-1.5 text-xs font-semibold text-white">Next</span>
-                    </div>
+                    <span class="font-mono text-sm font-bold text-[#4CD0FA]">18° / 9°</span>
                   </div>
                 </div>
-              </div>
-
-              <div class="relative flex items-center justify-between text-[11px] text-slate-400">
-                <span>Dashboards · Areas · Cameras · Energy · Assist · Settings</span>
-                <span class="hidden sm:inline">Home Assistant 2026 · Local WebSocket</span>
               </div>
             </div>
           </div>
 
-          <!-- SCREEN 2: MULTI-CAMERA WEBRTC WALL -->
+          <!-- SCREEN 2: AUTHENTIC HATV CAMERAS TAB -->
           <div data-screen-panel="cameras" class="hidden h-full w-full">
             <img data-real-screenshot alt="HASS TV Companion WebRTC Multi-Camera Wall on Apple TV" class="hidden h-full w-full object-cover" />
             <div data-interactive-ui class="flex h-full w-full flex-col justify-between bg-[#080C10] p-4 sm:p-6">
-              <div class="flex items-center justify-between">
-                <span class="text-sm font-bold text-white sm:text-base">Cameras · 2×2 WebRTC Wall</span>
-                <div class="flex items-center gap-2 text-[11px]">
-                  <span class="rounded-full bg-emerald-500/20 px-2.5 py-1 font-semibold text-emerald-300">LiveKitWebRTC · &lt;0.5s</span>
-                  <span class="hidden rounded-full bg-white/[0.08] px-2.5 py-1 text-slate-300 sm:inline">4/4 Hardware Decoders</span>
+              <div class="flex justify-center">
+                <div class="inline-flex items-center gap-1 rounded-full border border-white/15 bg-white/[0.08] p-1 text-[10px] font-semibold text-slate-300">
+                  <span class="hidden px-2.5 py-1 sm:inline">Dashboards</span>
+                  <span class="hidden px-2.5 py-1 sm:inline">Areas</span>
+                  <span class="rounded-full bg-white px-3 py-1 text-[#090C10]">Cameras</span>
+                  <span class="hidden px-2.5 py-1 sm:inline">Energy</span>
+                  <span class="hidden px-2.5 py-1 md:inline">Assist</span>
+                  <span class="hidden px-2.5 py-1 md:inline">Settings</span>
                 </div>
               </div>
 
-              <div class="mt-3 grid flex-1 grid-cols-2 gap-3">
-                <!-- Real Photographic Front Doorbell Feed -->
+              <div class="mt-2 flex items-center justify-between">
+                <div>
+                  <p class="text-sm font-bold text-white sm:text-base">Cameras</p>
+                  <p class="text-[10px] text-slate-400">4 visible · 4/4 WebRTC hardware decoders active</p>
+                </div>
+                <div class="flex items-center gap-1.5 text-[10px]">
+                  <span class="rounded-full bg-[#18BCF2] px-2.5 py-1 font-bold text-[#06121A]">2×2 Mosaic</span>
+                  <span class="hidden rounded-full bg-white/[0.08] px-2.5 py-1 text-slate-300 sm:inline">3×2</span>
+                  <span class="hidden rounded-full bg-white/[0.08] px-2.5 py-1 text-slate-300 sm:inline">Manage</span>
+                </div>
+              </div>
+
+              <div class="mt-2.5 grid flex-1 grid-cols-2 gap-3">
                 <div class="relative flex flex-col justify-between overflow-hidden rounded-xl border border-white/15 p-3">
                   <img src="/images/cam-front-door.jpg" alt="Front Doorbell live WebRTC camera feed" class="absolute inset-0 h-full w-full object-cover" />
-                  <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/35"></div>
+                  <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/30"></div>
                   <div class="relative flex items-center justify-between text-[10px]">
-                    <span class="rounded-full bg-emerald-500/85 px-2 py-0.5 font-bold text-[#04140D]">LIVE · WebRTC</span>
-                    <span class="rounded bg-black/50 px-1.5 py-0.5 font-mono text-white">1080p · 30fps</span>
+                    <span class="rounded-full bg-emerald-500/90 px-2 py-0.5 font-bold text-[#04140D]">● LIVE WebRTC</span>
+                    <span class="rounded bg-black/50 px-1.5 py-0.5 font-mono text-white">1080p</span>
                   </div>
                   <div class="relative">
-                    <p class="text-xs font-bold text-white sm:text-sm">Front Doorbell</p>
-                    <p class="text-[10px] text-amber-300">Visitor detected · Doorbell PiP active</p>
+                    <p class="text-xs font-bold text-white">Front Doorbell</p>
+                    <p class="text-[10px] text-amber-300">Porch · Person detected</p>
                   </div>
                 </div>
 
                 <div class="relative flex flex-col justify-between overflow-hidden rounded-xl border border-white/10 p-3">
                   <img src="/images/hero-living-room.jpg" alt="Living Room camera feed" class="absolute inset-0 h-full w-full object-cover brightness-90" />
-                  <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/35"></div>
+                  <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/30"></div>
                   <div class="relative flex items-center justify-between text-[10px]">
-                    <span class="rounded-full bg-emerald-500/85 px-2 py-0.5 font-bold text-[#04140D]">LIVE · WebRTC</span>
-                    <span class="rounded bg-black/50 px-1.5 py-0.5 font-mono text-white">1080p · 28fps</span>
+                    <span class="rounded-full bg-emerald-500/90 px-2 py-0.5 font-bold text-[#04140D]">● LIVE WebRTC</span>
+                    <span class="rounded bg-black/50 px-1.5 py-0.5 font-mono text-white">1080p</span>
                   </div>
                   <div class="relative">
-                    <p class="text-xs font-bold text-white sm:text-sm">Living Room</p>
-                    <p class="text-[10px] text-slate-300">Clear · Audio Muted</p>
+                    <p class="text-xs font-bold text-white">Living Room</p>
+                    <p class="text-[10px] text-slate-300">Ground Floor · Clear</p>
                   </div>
                 </div>
 
                 <div class="relative flex flex-col justify-between overflow-hidden rounded-xl border border-white/10 p-3">
-                  <img src="/images/ambient-alpine.jpg" alt="Terrace & Garden camera feed" class="absolute inset-0 h-full w-full object-cover brightness-90" />
-                  <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/35"></div>
+                  <img src="/images/ambient-alpine.jpg" alt="Alpine Terrace camera feed" class="absolute inset-0 h-full w-full object-cover brightness-90" />
+                  <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/30"></div>
                   <div class="relative flex items-center justify-between text-[10px]">
-                    <span class="rounded-full bg-emerald-500/85 px-2 py-0.5 font-bold text-[#04140D]">LIVE · WebRTC</span>
-                    <span class="rounded bg-black/50 px-1.5 py-0.5 font-mono text-white">720p · 25fps</span>
+                    <span class="rounded-full bg-emerald-500/90 px-2 py-0.5 font-bold text-[#04140D]">● LIVE WebRTC</span>
+                    <span class="rounded bg-black/50 px-1.5 py-0.5 font-mono text-white">720p</span>
                   </div>
                   <div class="relative">
-                    <p class="text-xs font-bold text-white sm:text-sm">Alpine Terrace</p>
-                    <p class="text-[10px] text-slate-300">Motion 14m ago</p>
+                    <p class="text-xs font-bold text-white">Alpine Terrace</p>
+                    <p class="text-[10px] text-slate-300">Outdoors · Motion 14m ago</p>
                   </div>
                 </div>
 
                 <div class="relative flex flex-col justify-between overflow-hidden rounded-xl border border-white/10 bg-gradient-to-br from-slate-800/80 via-slate-900 to-black p-3">
                   <div class="flex items-center justify-between text-[10px]">
-                    <span class="rounded-full bg-sky-500/25 px-2 py-0.5 font-bold text-sky-300">LIVE · HLS</span>
+                    <span class="rounded-full bg-sky-500/25 px-2 py-0.5 font-bold text-sky-300">● LIVE HLS</span>
                     <span class="font-mono text-slate-400">720p</span>
                   </div>
                   <div>
-                    <p class="text-xs font-bold text-white sm:text-sm">Garage Interior</p>
-                    <p class="text-[10px] text-slate-400">Garage Door Closed · Protected</p>
+                    <p class="text-xs font-bold text-white">Garage Interior</p>
+                    <p class="text-[10px] text-slate-400">Garage · Door Closed</p>
                   </div>
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- SCREEN 3: LIVE ENERGY FLOW -->
+          <!-- SCREEN 3: AUTHENTIC HATV ENERGY TAB -->
           <div data-screen-panel="energy" class="hidden h-full w-full">
             <img data-real-screenshot alt="HASS TV Companion Live Energy Dashboard on Apple TV" class="hidden h-full w-full object-cover" />
             <div data-interactive-ui class="flex h-full w-full flex-col justify-between bg-[linear-gradient(180deg,#0E141C_0%,#090C10_100%)] p-4 sm:p-6">
-              <div class="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-                <div class="rounded-xl border border-white/10 bg-white/[0.04] p-3">
-                  <p class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Live Power</p>
-                  <p class="mt-1 font-mono text-lg font-bold text-amber-300 sm:text-xl">1.42 kW</p>
+              <div class="flex items-center justify-between">
+                <div>
+                  <p class="text-sm font-bold text-white sm:text-base">Energy</p>
+                  <p class="text-[10px] text-slate-400">Today · Since midnight</p>
                 </div>
-                <div class="rounded-xl border border-white/10 bg-white/[0.04] p-3">
-                  <p class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Home Consumed</p>
-                  <p class="mt-1 font-mono text-lg font-bold text-white sm:text-xl">18.4 kWh</p>
-                </div>
-                <div class="rounded-xl border border-white/10 bg-white/[0.04] p-3">
-                  <p class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Self-Sufficiency</p>
-                  <p class="mt-1 font-mono text-lg font-bold text-emerald-300 sm:text-xl">74%</p>
-                </div>
-                <div class="rounded-xl border border-white/10 bg-white/[0.04] p-3">
-                  <p class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Est. Cost</p>
-                  <p class="mt-1 font-mono text-lg font-bold text-[#4CD0FA] sm:text-xl">€2.18</p>
+                <div class="flex items-center gap-1.5 text-[10px]">
+                  <span class="rounded-full bg-[#18BCF2] px-2.5 py-1 font-bold text-[#06121A]">Today</span>
+                  <span class="hidden rounded-full bg-white/[0.08] px-2.5 py-1 text-slate-300 sm:inline">7 Days</span>
+                  <span class="hidden rounded-full bg-white/[0.08] px-2.5 py-1 text-slate-300 sm:inline">30 Days</span>
+                  <span class="hidden rounded-full bg-white/[0.08] px-2.5 py-1 text-slate-300 md:inline">Year</span>
                 </div>
               </div>
 
-              <div class="my-3 grid flex-1 grid-cols-1 gap-3 sm:grid-cols-2">
-                <div class="flex items-center justify-center rounded-2xl border border-white/[0.07] bg-white/[0.02] p-3">
-                  <svg class="h-full max-h-40 w-full" viewBox="0 0 360 170" fill="none" aria-label="Energy flow diagram">
+              <!-- Real 4-Card KPI Strip -->
+              <div class="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4">
+                <div class="rounded-xl border border-white/10 bg-white/[0.04] p-2.5">
+                  <p class="text-[9px] font-semibold uppercase tracking-wider text-slate-400">Live Power</p>
+                  <p class="mt-0.5 font-mono text-base font-bold text-amber-300 sm:text-lg">1.42 kW</p>
+                </div>
+                <div class="rounded-xl border border-white/10 bg-white/[0.04] p-2.5">
+                  <p class="text-[9px] font-semibold uppercase tracking-wider text-slate-400">Home Consumed</p>
+                  <p class="mt-0.5 font-mono text-base font-bold text-white sm:text-lg">18.4 kWh</p>
+                </div>
+                <div class="rounded-xl border border-white/10 bg-white/[0.04] p-2.5">
+                  <p class="text-[9px] font-semibold uppercase tracking-wider text-slate-400">Self-Sufficiency</p>
+                  <p class="mt-0.5 font-mono text-base font-bold text-emerald-300 sm:text-lg">74%</p>
+                </div>
+                <div class="rounded-xl border border-white/10 bg-white/[0.04] p-2.5">
+                  <p class="text-[9px] font-semibold uppercase tracking-wider text-slate-400">Est. Cost</p>
+                  <p class="mt-0.5 font-mono text-base font-bold text-[#4CD0FA] sm:text-lg">€2.18</p>
+                </div>
+              </div>
+
+              <!-- Real Flow + Gauges + Chart Row -->
+              <div class="mt-2.5 grid flex-1 grid-cols-1 gap-3 sm:grid-cols-12">
+                <div class="flex items-center justify-center rounded-2xl border border-white/[0.08] bg-white/[0.03] p-2 sm:col-span-7">
+                  <svg class="h-full max-h-36 w-full" viewBox="0 0 360 170" fill="none" aria-label="Energy distribution flow">
                     <line x1="76" y1="85" x2="284" y2="85" stroke="#18BCF2" stroke-opacity="0.5" stroke-width="3" class="energy-flow-line" />
                     <line x1="180" y1="34" x2="284" y2="85" stroke="#F59E0B" stroke-opacity="0.65" stroke-width="3" class="energy-flow-line" />
                     <line x1="180" y1="136" x2="284" y2="85" stroke="#10B981" stroke-opacity="0.6" stroke-width="3" class="energy-flow-line" />
@@ -417,89 +480,89 @@
                   </svg>
                 </div>
 
-                <!-- Stacked Hourly Chart Preview -->
-                <div class="hidden flex-col justify-between rounded-2xl border border-white/[0.07] bg-white/[0.02] p-4 sm:flex">
+                <div class="hidden flex-col justify-between rounded-2xl border border-white/[0.08] bg-white/[0.03] p-3.5 sm:col-span-5 sm:flex">
                   <div class="flex items-center justify-between text-[10px]">
-                    <span class="font-semibold text-white">Hourly Usage · Peak 2.8 kWh</span>
-                    <span class="text-slate-400">Grid + Solar</span>
+                    <span class="font-semibold text-white">Hourly Usage</span>
+                    <span class="text-amber-300">Peak 2.8 kWh</span>
                   </div>
-                  <div class="flex h-28 items-end gap-2 pt-3">
-                    <div class="flex flex-1 flex-col justify-end gap-0.5 h-full"><div class="h-[22%] rounded-t bg-sky-400/80"></div></div>
-                    <div class="flex flex-1 flex-col justify-end gap-0.5 h-full"><div class="h-[34%] rounded-t bg-sky-400/80"></div></div>
-                    <div class="flex flex-1 flex-col justify-end gap-0.5 h-full"><div class="h-[28%] rounded-t bg-amber-400/85"></div><div class="h-[22%] bg-sky-400/80"></div></div>
-                    <div class="flex flex-1 flex-col justify-end gap-0.5 h-full"><div class="h-[52%] rounded-t bg-amber-400/85"></div><div class="h-[18%] bg-sky-400/80"></div></div>
-                    <div class="flex flex-1 flex-col justify-end gap-0.5 h-full"><div class="h-[68%] rounded-t bg-amber-400/85"></div><div class="h-[12%] bg-sky-400/80"></div></div>
-                    <div class="flex flex-1 flex-col justify-end gap-0.5 h-full"><div class="h-[58%] rounded-t bg-amber-400/85"></div><div class="h-[20%] bg-sky-400/80"></div></div>
-                    <div class="flex flex-1 flex-col justify-end gap-0.5 h-full"><div class="h-[24%] rounded-t bg-amber-400/85"></div><div class="h-[46%] bg-sky-400/80"></div></div>
-                    <div class="flex flex-1 flex-col justify-end gap-0.5 h-full"><div class="h-[54%] rounded-t bg-sky-400/80"></div></div>
+                  <div class="flex h-24 items-end gap-1.5 pt-2">
+                    <div class="flex h-full flex-1 flex-col justify-end"><div class="h-[24%] rounded-t bg-sky-400/80"></div></div>
+                    <div class="flex h-full flex-1 flex-col justify-end"><div class="h-[36%] rounded-t bg-sky-400/80"></div></div>
+                    <div class="flex h-full flex-1 flex-col justify-end gap-0.5"><div class="h-[30%] rounded-t bg-amber-400/85"></div><div class="h-[22%] bg-sky-400/80"></div></div>
+                    <div class="flex h-full flex-1 flex-col justify-end gap-0.5"><div class="h-[55%] rounded-t bg-amber-400/85"></div><div class="h-[18%] bg-sky-400/80"></div></div>
+                    <div class="flex h-full flex-1 flex-col justify-end gap-0.5"><div class="h-[72%] rounded-t bg-amber-400/85"></div><div class="h-[12%] bg-sky-400/80"></div></div>
+                    <div class="flex h-full flex-1 flex-col justify-end gap-0.5"><div class="h-[58%] rounded-t bg-amber-400/85"></div><div class="h-[20%] bg-sky-400/80"></div></div>
+                    <div class="flex h-full flex-1 flex-col justify-end gap-0.5"><div class="h-[26%] rounded-t bg-amber-400/85"></div><div class="h-[46%] bg-sky-400/80"></div></div>
+                    <div class="flex h-full flex-1 flex-col justify-end"><div class="h-[52%] rounded-t bg-sky-400/80"></div></div>
                   </div>
                 </div>
-              </div>
-
-              <div class="flex items-center justify-between text-[11px] text-slate-400">
-                <span>Today · 7 Days · 30 Days · Year</span>
-                <span class="text-emerald-300">89% Low-CO₂ Grid Mix · Live Watt Consumers</span>
               </div>
             </div>
           </div>
 
-          <!-- SCREEN 4: ROOMS & AREAS -->
+          <!-- SCREEN 4: AUTHENTIC HATV AREAS TAB -->
           <div data-screen-panel="areas" class="hidden h-full w-full">
             <img data-real-screenshot alt="HASS TV Companion Rooms and Areas Browser on Apple TV" class="hidden h-full w-full object-cover" />
-            <div data-interactive-ui class="flex h-full w-full flex-col justify-between bg-[linear-gradient(180deg,#0E151E_0%,#090C10_100%)] p-4 sm:p-7">
-              <div class="flex items-center justify-between">
+            <div data-interactive-ui class="flex h-full w-full flex-col justify-between bg-[linear-gradient(180deg,#0E151E_0%,#090C10_100%)] p-4 sm:p-6">
+              <div class="flex justify-center">
+                <div class="inline-flex items-center gap-1 rounded-full border border-white/15 bg-white/[0.08] p-1 text-[10px] font-semibold text-slate-300">
+                  <span class="hidden px-2.5 py-1 sm:inline">Dashboards</span>
+                  <span class="rounded-full bg-white px-3 py-1 text-[#090C10]">Areas</span>
+                  <span class="hidden px-2.5 py-1 sm:inline">Cameras</span>
+                  <span class="hidden px-2.5 py-1 sm:inline">Energy</span>
+                  <span class="hidden px-2.5 py-1 md:inline">Assist</span>
+                  <span class="hidden px-2.5 py-1 md:inline">Settings</span>
+                </div>
+              </div>
+
+              <div class="mt-2 flex items-center justify-between">
                 <div>
                   <p class="text-sm font-bold text-white sm:text-base">Areas · Ground Floor</p>
-                  <p class="text-[11px] text-slate-400">Organized automatically from your Home Assistant Floors &amp; Labels</p>
+                  <p class="text-[10px] text-slate-400">6 configured rooms</p>
                 </div>
-                <div class="hidden gap-2 text-[11px] sm:flex">
-                  <span class="rounded-full bg-[#18BCF2] px-3 py-1 font-bold text-[#06121A]">All Rooms</span>
-                  <span class="rounded-full bg-white/[0.07] px-3 py-1 text-slate-300">Living Spaces</span>
-                  <span class="rounded-full bg-white/[0.07] px-3 py-1 text-slate-300">Security</span>
-                </div>
-              </div>
-
-              <div class="my-auto grid grid-cols-2 gap-3 py-3 sm:grid-cols-3 sm:gap-4">
-                <div class="tv-tile rounded-2xl p-4">
-                  <p class="text-sm font-bold text-white">Living Room</p>
-                  <p class="mt-1 font-mono text-xs text-sky-300">21.4°C · 48%</p>
-                  <p class="mt-3 text-[11px] text-amber-300">2 Lights On · Apple TV Playing</p>
-                </div>
-                <div class="tv-tile rounded-2xl p-4">
-                  <p class="text-sm font-bold text-white">Kitchen</p>
-                  <p class="mt-1 font-mono text-xs text-sky-300">20.8°C · 52%</p>
-                  <p class="mt-3 text-[11px] text-amber-300">Pasta Timer 14:32</p>
-                </div>
-                <div class="tv-tile rounded-2xl p-4">
-                  <p class="text-sm font-bold text-white">Master Bedroom</p>
-                  <p class="mt-1 font-mono text-xs text-sky-300">19.6°C · 50%</p>
-                  <p class="mt-3 text-[11px] text-slate-400">All Lights Off · Blinds Closed</p>
-                </div>
-                <div class="tv-tile rounded-2xl p-4">
-                  <p class="text-sm font-bold text-white">Garage</p>
-                  <p class="mt-1 font-mono text-xs text-slate-400">15.2°C</p>
-                  <p class="mt-3 text-[11px] text-emerald-300">Door Closed · EV 82%</p>
-                </div>
-                <div class="tv-tile rounded-2xl p-4">
-                  <p class="text-sm font-bold text-white">Garden &amp; Patio</p>
-                  <p class="mt-1 font-mono text-xs text-sky-300">16.5°C Outdoor</p>
-                  <p class="mt-3 text-[11px] text-amber-300">Path Lights On</p>
-                </div>
-                <div class="tv-tile rounded-2xl p-4">
-                  <p class="text-sm font-bold text-white">Home Office</p>
-                  <p class="mt-1 font-mono text-xs text-sky-300">21.0°C · 45%</p>
-                  <p class="mt-3 text-[11px] text-slate-400">Desk Plug 42 W</p>
+                <div class="hidden gap-1.5 text-[10px] sm:flex">
+                  <span class="rounded-full bg-[#18BCF2] px-2.5 py-1 font-bold text-[#06121A]">All Rooms</span>
+                  <span class="rounded-full bg-white/[0.08] px-2.5 py-1 text-slate-300">Living Spaces</span>
+                  <span class="rounded-full bg-white/[0.08] px-2.5 py-1 text-slate-300">Security</span>
                 </div>
               </div>
 
-              <div class="flex items-center justify-between text-[11px] text-slate-500">
-                <span>Tap any room for thermostats, live room cameras, and All Lights On/Off</span>
-                <span class="hidden sm:inline">← Areas Back Navigation</span>
+              <div class="my-auto grid grid-cols-2 gap-3 py-2 sm:grid-cols-3">
+                <div class="tv-tile rounded-2xl p-3.5">
+                  <p class="text-xs font-bold text-white sm:text-sm">Living Room</p>
+                  <p class="mt-1 font-mono text-[11px] text-[#4CD0FA]">21.4°C · 48%</p>
+                  <p class="mt-2.5 text-[10px] text-amber-300">2 Lights On · Playing</p>
+                </div>
+                <div class="tv-tile rounded-2xl p-3.5">
+                  <p class="text-xs font-bold text-white sm:text-sm">Kitchen</p>
+                  <p class="mt-1 font-mono text-[11px] text-[#4CD0FA]">20.8°C · 52%</p>
+                  <p class="mt-2.5 text-[10px] text-amber-300">Timer 14:32 Active</p>
+                </div>
+                <div class="tv-tile rounded-2xl p-3.5">
+                  <p class="text-xs font-bold text-white sm:text-sm">Master Bedroom</p>
+                  <p class="mt-1 font-mono text-[11px] text-[#4CD0FA]">19.6°C · 50%</p>
+                  <p class="mt-2.5 text-[10px] text-slate-400">All Lights Off</p>
+                </div>
+                <div class="tv-tile rounded-2xl p-3.5">
+                  <p class="text-xs font-bold text-white sm:text-sm">Garage</p>
+                  <p class="mt-1 font-mono text-[11px] text-slate-400">15.2°C</p>
+                  <p class="mt-2.5 text-[10px] text-emerald-300">Door Closed · EV 82%</p>
+                </div>
+                <div class="tv-tile rounded-2xl p-3.5">
+                  <p class="text-xs font-bold text-white sm:text-sm">Garden &amp; Patio</p>
+                  <p class="mt-1 font-mono text-[11px] text-[#4CD0FA]">16.5°C Outdoor</p>
+                  <p class="mt-2.5 text-[10px] text-amber-300">Path Lights On</p>
+                </div>
+                <div class="tv-tile rounded-2xl p-3.5">
+                  <p class="text-xs font-bold text-white sm:text-sm">Home Office</p>
+                  <p class="mt-1 font-mono text-[11px] text-[#4CD0FA]">21.0°C · 45%</p>
+                  <p class="mt-2.5 text-[10px] text-slate-400">Desk Plug 42 W</p>
+                </div>
               </div>
             </div>
           </div>
 
-          <!-- SCREEN 5: OLED AMBIENT DISPLAY -->
+          <!-- SCREEN 5: AUTHENTIC HATV OLED AMBIENT DISPLAY -->
           <div data-screen-panel="ambient" class="hidden h-full w-full">
             <img data-real-screenshot alt="HASS TV Companion OLED Ambient Wall-Display on Apple TV" class="hidden h-full w-full object-cover" />
             <div data-interactive-ui class="relative flex h-full w-full flex-col justify-between overflow-hidden p-6 sm:p-10">
@@ -521,29 +584,27 @@
             </div>
           </div>
 
-          <!-- SCREEN 6: SETTINGS & VISUAL BACKGROUND PICKER -->
+          <!-- SCREEN 6: AUTHENTIC REDESIGNED HATV SETTINGS TAB -->
           <div data-screen-panel="settings" class="hidden h-full w-full">
             <img data-real-screenshot alt="HASS TV Companion Settings and Visual Background Gallery on Apple TV" class="hidden h-full w-full object-cover" />
             <div data-interactive-ui class="grid h-full w-full grid-cols-12 gap-4 bg-[#0A0E14] p-4 sm:p-6">
-              <!-- Left Grouped Sidebar -->
-              <div class="col-span-4 flex flex-col gap-2 border-r border-white/[0.07] pr-3">
-                <div class="rounded-xl bg-white/[0.06] p-2.5">
+              <div class="col-span-4 flex flex-col gap-2 border-r border-white/[0.08] pr-3">
+                <div class="rounded-xl border border-white/[0.08] bg-white/[0.055] p-2.5">
                   <p class="text-xs font-bold text-white">Settings</p>
-                  <p class="text-[10px] text-emerald-300">● Home Assistant 2026.12</p>
+                  <p class="text-[10px] font-semibold text-emerald-300">● Home Assistant 2026.12</p>
                 </div>
                 <p class="mt-1 text-[9px] font-bold uppercase tracking-wider text-slate-500">Experience</p>
-                <div class="rounded-lg bg-white/[0.03] px-2.5 py-1.5 text-[11px] text-slate-300">General</div>
-                <div class="flex items-center gap-2 rounded-lg bg-[#18BCF2]/20 px-2.5 py-1.5 text-[11px] font-bold text-white">
+                <div class="rounded-lg bg-white/[0.045] px-2.5 py-1.5 text-[11px] text-slate-300">General</div>
+                <div class="flex items-center gap-2 rounded-lg border border-[#18BCF2]/45 bg-[#18BCF2]/22 px-2.5 py-1.5 text-[11px] font-bold text-white">
                   <span class="h-4 w-1 rounded-full bg-[#18BCF2]"></span>
                   <span>Appearance</span>
                 </div>
-                <div class="rounded-lg bg-white/[0.03] px-2.5 py-1.5 text-[11px] text-slate-300">Living Room</div>
+                <div class="rounded-lg bg-white/[0.045] px-2.5 py-1.5 text-[11px] text-slate-300">Living Room</div>
                 <p class="mt-1 text-[9px] font-bold uppercase tracking-wider text-slate-500">Home &amp; Safety</p>
-                <div class="rounded-lg bg-white/[0.03] px-2.5 py-1.5 text-[11px] text-slate-300">Cameras &amp; Alerts</div>
-                <div class="rounded-lg bg-white/[0.03] px-2.5 py-1.5 text-[11px] text-slate-300">Security · PIN On</div>
+                <div class="rounded-lg bg-white/[0.045] px-2.5 py-1.5 text-[11px] text-slate-300">Cameras &amp; Alerts</div>
+                <div class="rounded-lg bg-white/[0.045] px-2.5 py-1.5 text-[11px] text-slate-300">Security · PIN On</div>
               </div>
 
-              <!-- Right Visual Background Gallery -->
               <div class="col-span-8 flex flex-col justify-between">
                 <div class="flex items-center justify-between">
                   <div>
