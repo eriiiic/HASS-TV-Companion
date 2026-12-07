@@ -1,0 +1,35 @@
+# HASS TV Companion
+
+> Native Apple TV (tvOS 26) companion app for Home Assistant. Built with SwiftUI Liquid Glass, 100% local LAN privacy, sub-second WebRTC multi-camera walls, faithful Lovelace & HACS card rendering, real-time Energy flow, and OLED-safe Ambient Wall-Display mode.
+
+- **Website:** https://HASSTVCompanion.delattre.me
+- **App Store:** https://apps.apple.com/app/id6761837712
+- **Platform:** Apple TV 4K / HD (tvOS 26+)
+- **Privacy Policy:** https://HASSTVCompanion.delattre.me/privacy.html
+- **Terms & Conditions:** https://HASSTVCompanion.delattre.me/terms.html
+
+## Core Capabilities
+
+1. **Authentic Home Assistant Lovelace & 50+ HACS Cards**
+   - Renders native `sections` (12-column grid), `masonry`, `panel`, and `sidebar` Lovelace views with Home Assistant server themes, authenticated wallpapers, and view badges.
+   - Dedicated native renderers for Mushroom (all 16 cards), Bubble Card (sliders, sub-buttons, popups), Button Card (JavaScript template evaluation), Power Flow Card Plus, Mini Media Player, Vacuum Card, Timer Bar Card, Auto-Entities, Battery State Card, Trash Card, Sun/Moon Card, Weather Radar, ApexCharts, and Mini Graph Card.
+
+2. **Sub-Second Live Cameras, Multi-Camera Mosaic & Doorbell PiP**
+   - 3-tier streaming pipeline: native LiveKitWebRTC + Metal rendering, HLS (`AVPlayer`) with 720p/1080p caps, and double-buffered live snapshots.
+   - 2x2, 3x2, and 3x3 multi-camera mosaics with hardware decoder budgeting.
+   - Automatic Picture-in-Picture (PiP) alerts when doorbell, motion, or person binary sensors trigger.
+
+3. **Real-Time Energy Dashboard**
+   - Animated Solar, Grid, Home, and Battery flow diagram, 4-card KPI hero strip, Self-Sufficiency gauges, stacked hourly/daily/monthly Swift Charts with Peak & Average markers, live Watt consumers, and configured energy sources breakdown.
+
+4. **Built for Shared Living Rooms**
+   - One-tap Home Assistant OAuth QR sign-in from iPhone (plus manual Long-Lived Access Token fallback) and Bonjour local server discovery.
+   - Guest-room security: Allow Unlocking & Disarming off by default, View-Only Mode, optional 4-digit Siri Remote App Passcode, and Room/Viewing Profiles.
+   - Built-in interactive Sample Home (Demo Mode) to test the app before connecting a server.
+   - OLED-safe Ambient Wall-Display mode with pixel-shift burn-in protection and Apple TV Home Screen Top Shelf integration.
+
+## Privacy & Security Guarantee
+
+- **Zero Telemetry & Zero Analytics:** HASS TV Companion collects no personal data, usage metrics, crash reports, or advertising identifiers.
+- **Direct Local Connection:** Connects directly from your Apple TV to your own Home Assistant server over your local network or your configured remote URL.
+- **Secure On-Device Storage:** Access tokens are stored exclusively in the Apple TV Keychain.

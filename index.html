@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HASS TV Companion — Native Home Assistant App for Apple TV (tvOS 26)</title>
+  <meta name="description" content="Control Home Assistant natively on Apple TV 4K. Authentic Lovelace & 50+ HACS cards, sub-second WebRTC multi-camera mosaics, live Energy flow, OLED Ambient Display, and 100% local LAN privacy." />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://HASSTVCompanion.delattre.me/" />
+  <link rel="icon" type="image/jpeg" href="/app-icon.jpg" />
+  <link rel="apple-touch-icon" href="/app-icon.jpg" />
+
+  <!-- Open Graph & Social -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="HASS TV Companion" />
+  <meta property="og:title" content="HASS TV Companion — Native Home Assistant for Apple TV" />
+  <meta property="og:description" content="Lovelace dashboards, 50+ HACS cards, sub-second WebRTC security cameras, live Energy flow, and zero cloud tracking—built natively for tvOS 26." />
+  <meta property="og:url" content="https://HASSTVCompanion.delattre.me/" />
+  <meta property="og:image" content="https://HASSTVCompanion.delattre.me/app-icon.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="HASS TV Companion — Native Home Assistant for Apple TV" />
+  <meta name="twitter:description" content="Authentic Lovelace dashboards, sub-second WebRTC cameras, and real-time Energy flow natively on Apple TV." />
+  <meta name="twitter:image" content="https://HASSTVCompanion.delattre.me/app-icon.jpg" />
+
+  <!-- Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="/src/styles.css" />
+
+  <!-- Structured Data for Google & LLM Answer Engines -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "HASS TV Companion",
+        "alternateName": "HATV",
+        "operatingSystem": "tvOS 26",
+        "applicationCategory": "LifestyleApplication",
+        "url": "https://HASSTVCompanion.delattre.me/",
+        "downloadUrl": "https://apps.apple.com/app/id6761837712",
+        "image": "https://HASSTVCompanion.delattre.me/app-icon.jpg",
+        "description": "Native Apple TV companion app for Home Assistant featuring authentic Lovelace and 50+ HACS cards, sub-second LiveKitWebRTC multi-camera walls, real-time Energy flow, Doorbell PiP alerts, Guest-Room security, and 100% local LAN privacy.",
+        "featureList": [
+          "Native Home Assistant Lovelace Sections, Masonry, Panel, and Sidebar layouts",
+          "50+ native & HACS cards including Mushroom, Bubble Card, Button Card JS, Power Flow Card Plus, Auto-Entities, and Timer Bar",
+          "Sub-second LiveKitWebRTC + Metal camera streaming with 2x2, 3x2, and 3x3 mosaics",
+          "Automatic Doorbell and Motion Picture-in-Picture (PiP) alerts",
+          "Real-time Energy Dashboard with animated Solar, Grid, Home, and Battery flow",
+          "One-tap Home Assistant OAuth QR pairing and Bonjour local discovery",
+          "Guest-room View-Only Mode, Unlock/Disarm protection, and 4-digit App Passcode",
+          "OLED-safe Ambient Wall-Display mode and Apple TV Home Screen Top Shelf",
+          "Zero telemetry, zero cloud relay, 100% direct local Home Assistant connection"
+        ],
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does HASS TV Companion send my smart home data to external servers?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. HASS TV Companion connects directly from your Apple TV to your own Home Assistant server over your local network or your configured remote URL. It collects zero analytics, zero telemetry, and never uses third-party cloud relays."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I sign in to Home Assistant on Apple TV without typing a long token?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "HASS TV Companion automatically discovers Home Assistant on your network via Bonjour and displays a local QR code. Scan it with your iPhone to sign in with one tap via Home Assistant OAuth, or paste a Long-Lived Access Token as a fallback."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which Home Assistant and HACS custom cards are supported?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "HASS TV Companion natively renders standard Lovelace layouts (Sections, Masonry, Panel, Sidebar) plus 50+ popular cards including all 16 Mushroom cards, Bubble Card, Button Card with JavaScript templates, Power Flow Card Plus, Mini Media Player, Vacuum Card, Timer Bar Card, Auto-Entities, Battery State Card, Trash Card, Weather Radar, and ApexCharts."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I try HASS TV Companion before connecting my Home Assistant server?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Tap Try Sample Home on the welcome screen to explore a fully interactive smart home with lights, thermostats, live countdown timers, weather forecasts, and areas—no server required."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body class="text-slate-100 antialiased">
+
+  <!-- Sticky Navigation -->
+  <header class="sticky top-0 z-50 border-b border-white/[0.06] bg-[#090C10]/80 backdrop-blur-xl">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+      <a href="/" class="flex items-center gap-3 focus:outline-none" id="nav-brand">
+        <img src="/app-icon.jpg" alt="HASS TV Companion icon" class="h-9 w-9 rounded-xl object-cover shadow-md" />
+        <span class="text-base font-bold tracking-tight text-white">HASS TV Companion</span>
+      </a>
+
+      <nav aria-label="Primary navigation" class="hidden items-center gap-8 text-sm font-medium text-slate-400 md:flex">
+        <a href="#showcase" class="transition hover:text-white">Screens</a>
+        <a href="#features" class="transition hover:text-white">Capabilities</a>
+        <a href="#setup" class="transition hover:text-white">Setup</a>
+        <a href="#faq" class="transition hover:text-white">FAQ</a>
+        <a href="/privacy.html" class="transition hover:text-white">Privacy</a>
+      </nav>
+
+      <a
+        id="nav-download-cta"
+        href="https://apps.apple.com/app/id6761837712"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-2 rounded-full bg-[#18BCF2] px-4 py-2 text-sm font-semibold text-[#06121A] transition hover:bg-[#4CD0FA]"
+      >
+        <span>App Store</span>
+        <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7V16" />
+        </svg>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Editorial Hero -->
+    <section class="mx-auto max-w-6xl px-6 pt-20 pb-16 md:pt-28 md:pb-20">
+      <div class="mx-auto max-w-3xl text-center">
+        <h1 class="text-4xl font-extrabold tracking-[-0.035em] text-white sm:text-5xl md:text-6xl md:leading-[1.06]">
+          Home Assistant, native to your living room.
+        </h1>
+        <p class="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-slate-400 sm:text-xl">
+          Control your Lovelace dashboards, watch sub-second WebRTC camera walls, track live solar and grid energy, and relax with OLED-safe Ambient Display—built from the ground up for Apple TV.
+        </p>
+
+        <div class="mt-9 flex flex-wrap items-center justify-center gap-4">
+          <a
+            id="hero-download-cta"
+            href="https://apps.apple.com/app/id6761837712"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2.5 rounded-full bg-white px-7 py-3.5 text-sm font-bold text-[#090C10] transition hover:bg-slate-200"
+          >
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.68-.83 1.14-1.99 1.01-3.15-.98.04-2.17.65-2.87 1.48-.63.72-1.18 1.9-1.03 3.03 1.1.08 2.21-.53 2.89-1.36z"/>
+            </svg>
+            <span>Download for Apple TV</span>
+          </a>
+
+          <a
+            id="hero-explore-cta"
+            href="#showcase"
+            class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-7 py-3.5 text-sm font-semibold text-white transition hover:bg-white/[0.09]"
+          >
+            <span>Explore Live Screens</span>
+          </a>
+        </div>
+
+        <p class="mt-6 text-xs font-medium tracking-wide text-slate-500">
+          Apple TV 4K &amp; HD · tvOS 26 · 100% Local LAN · Zero Tracking · Built-In Sample Home
+        </p>
+      </div>
+
+      <!-- Interactive 16:9 Apple TV 4K Screen Showcase -->
+      <div id="showcase" class="mt-14 scroll-mt-24">
+        <div class="mb-5 flex flex-wrap items-center justify-center gap-2" role="tablist" aria-label="Apple TV app screens">
+          <button type="button" role="tab" aria-selected="true" data-screen-tab="dashboard" id="tab-dashboard" class="tab-btn cursor-pointer rounded-full px-4 py-2 text-xs font-semibold transition">
+            Lovelace Dashboard
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-screen-tab="cameras" id="tab-cameras" class="tab-btn cursor-pointer rounded-full px-4 py-2 text-xs font-semibold transition">
+            WebRTC Camera Wall
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-screen-tab="energy" id="tab-energy" class="tab-btn cursor-pointer rounded-full px-4 py-2 text-xs font-semibold transition">
+            Live Energy Flow
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-screen-tab="ambient" id="tab-ambient" class="tab-btn cursor-pointer rounded-full px-4 py-2 text-xs font-semibold transition">
+            Ambient Display
+          </button>
+        </div>
+
+        <div class="tv-stage mx-auto overflow-hidden rounded-[28px] p-2.5 sm:p-4">
+          <div class="relative aspect-video w-full overflow-hidden rounded-[20px] bg-[#0B1016]">
+
+            <!-- SCREEN 1: LOVELACE DASHBOARD -->
+            <div data-screen-panel="dashboard" class="h-full w-full">
+              <img data-real-screenshot alt="HASS TV Companion Lovelace Dashboard on Apple TV" class="hidden h-full w-full object-cover" />
+              <div data-interactive-ui class="flex h-full w-full flex-col justify-between bg-[radial-gradient(ellipse_at_top_right,rgba(24,188,242,0.16),transparent_55%),linear-gradient(180deg,#0E151E_0%,#090D12_100%)] p-4 sm:p-7">
+                <!-- TV Top Bar -->
+                <div class="flex items-center justify-between gap-3">
+                  <div class="flex items-center gap-2">
+                    <span class="rounded-full bg-[#18BCF2] px-3 py-1 text-[11px] font-bold text-[#06121A]">Home</span>
+                    <span class="hidden rounded-full bg-white/[0.06] px-3 py-1 text-[11px] font-medium text-slate-300 sm:inline">Climate</span>
+                    <span class="hidden rounded-full bg-white/[0.06] px-3 py-1 text-[11px] font-medium text-slate-300 sm:inline">Security</span>
+                    <span class="hidden rounded-full bg-white/[0.06] px-3 py-1 text-[11px] font-medium text-slate-300 md:inline">Media</span>
+                  </div>
+                  <div class="flex items-center gap-2 text-[11px] text-slate-300">
+                    <span class="rounded-full bg-emerald-500/15 px-2.5 py-1 font-medium text-emerald-300">21.5°C Indoor</span>
+                    <span class="hidden rounded-full bg-white/[0.07] px-2.5 py-1 font-medium sm:inline">20:45</span>
+                  </div>
+                </div>
+
+                <!-- 3-Column Lovelace Sections Grid -->
+                <div class="my-auto grid grid-cols-2 gap-3 py-3 sm:grid-cols-3 sm:gap-4">
+                  <!-- Interactive Light Tile -->
+                  <button
+                    type="button"
+                    id="demo-light-toggle"
+                    aria-pressed="true"
+                    class="tv-tile cursor-pointer rounded-2xl p-3.5 text-left sm:p-4"
+                  >
+                    <div class="flex items-center justify-between">
+                      <span id="demo-light-dot" class="h-3 w-3 rounded-full bg-ha-amber transition"></span>
+                      <span class="text-[10px] font-medium uppercase tracking-wider text-slate-500">Tap to toggle</span>
+                    </div>
+                    <p class="mt-3 text-sm font-semibold text-white">Living Ceiling</p>
+                    <p id="demo-light-status" class="mt-0.5 text-xs font-medium text-amber-300">On · 78%</p>
+                  </button>
+
+                  <!-- Climate Card -->
+                  <div class="tv-tile rounded-2xl p-3.5 sm:p-4">
+                    <div class="flex items-center justify-between">
+                      <span class="text-[10px] font-semibold uppercase tracking-wider text-orange-300">Heating</span>
+                      <span class="font-mono text-xs text-slate-400">21.4°</span>
+                    </div>
+                    <p class="mt-2 font-mono text-2xl font-bold text-white sm:text-3xl">22.0°C</p>
+                    <p class="mt-0.5 text-xs text-slate-400">Living Thermostat</p>
+                  </div>
+
+                  <!-- Live Countdown Timer -->
+                  <div class="tv-tile rounded-2xl p-3.5 sm:p-4">
+                    <div class="flex items-center justify-between">
+                      <span class="text-[10px] font-semibold uppercase tracking-wider text-amber-300">Active Timer</span>
+                      <span class="h-2 w-2 rounded-full bg-amber-400"></span>
+                    </div>
+                    <p id="demo-timer-value" class="mt-2 font-mono text-2xl font-bold text-white sm:text-3xl">14:32</p>
+                    <p class="mt-0.5 text-xs text-slate-400">Kitchen Pasta Timer</p>
+                  </div>
+
+                  <!-- Security Lock -->
+                  <div class="tv-tile rounded-2xl p-3.5 sm:p-4">
+                    <div class="flex items-center justify-between">
+                      <span class="rounded-md bg-emerald-500/15 px-2 py-0.5 text-[10px] font-semibold text-emerald-300">Locked</span>
+                      <span class="text-[10px] text-slate-500">Protected</span>
+                    </div>
+                    <p class="mt-3 text-sm font-semibold text-white">Front Door</p>
+                    <p class="mt-0.5 text-xs text-slate-400">Alarm Armed Home</p>
+                  </div>
+
+                  <!-- Media Player Card -->
+                  <div class="tv-tile col-span-1 rounded-2xl p-3.5 sm:col-span-2 sm:p-4">
+                    <div class="flex items-center justify-between gap-3">
+                      <div>
+                        <p class="text-[10px] font-semibold uppercase tracking-wider text-[#4CD0FA]">Now Playing · Living Room Apple TV</p>
+                        <p class="mt-1 text-sm font-bold text-white sm:text-base">Severance · S2 E4</p>
+                        <p class="text-xs text-slate-400">Apple TV+ · Volume 45%</p>
+                      </div>
+                      <div class="hidden items-center gap-2 sm:flex">
+                        <span class="rounded-full bg-white/[0.08] px-3 py-1.5 text-xs font-semibold text-white">Prev</span>
+                        <span class="rounded-full bg-[#18BCF2] px-3.5 py-1.5 text-xs font-bold text-[#06121A]">Pause</span>
+                        <span class="rounded-full bg-white/[0.08] px-3 py-1.5 text-xs font-semibold text-white">Next</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Bottom Dock Hint -->
+                <div class="flex items-center justify-between text-[11px] text-slate-500">
+                  <span>Dashboards · Areas · Cameras · Energy · Assist</span>
+                  <span class="hidden sm:inline">Home Assistant 2026 · Local WebSocket</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- SCREEN 2: MULTI-CAMERA WEBRTC WALL -->
+            <div data-screen-panel="cameras" class="hidden h-full w-full">
+              <img data-real-screenshot alt="HASS TV Companion WebRTC Multi-Camera Wall on Apple TV" class="hidden h-full w-full object-cover" />
+              <div data-interactive-ui class="flex h-full w-full flex-col justify-between bg-[#080C10] p-4 sm:p-6">
+                <div class="flex items-center justify-between">
+                  <span class="text-sm font-bold text-white sm:text-base">Cameras · 2×2 Mosaic</span>
+                  <div class="flex items-center gap-2 text-[11px]">
+                    <span class="rounded-full bg-emerald-500/15 px-2.5 py-1 font-semibold text-emerald-300">WebRTC · Sub-Second</span>
+                    <span class="hidden rounded-full bg-white/[0.07] px-2.5 py-1 text-slate-300 sm:inline">4/4 Decoders</span>
+                  </div>
+                </div>
+
+                <div class="mt-3 grid flex-1 grid-cols-2 gap-3">
+                  <div class="relative flex flex-col justify-between overflow-hidden rounded-xl border border-white/10 bg-gradient-to-br from-slate-800/80 via-slate-900 to-black p-3">
+                    <div class="flex items-center justify-between text-[10px]">
+                      <span class="rounded-full bg-emerald-500/20 px-2 py-0.5 font-bold text-emerald-300">LIVE · WebRTC</span>
+                      <span class="font-mono text-slate-400">1080p · 28fps</span>
+                    </div>
+                    <div class="flex items-end justify-between">
+                      <div>
+                        <p class="text-xs font-bold text-white sm:text-sm">Front Doorbell</p>
+                        <p class="text-[10px] text-slate-400">Person detected 2m ago</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="relative flex flex-col justify-between overflow-hidden rounded-xl border border-white/10 bg-gradient-to-br from-slate-800/70 via-slate-900 to-black p-3">
+                    <div class="flex items-center justify-between text-[10px]">
+                      <span class="rounded-full bg-emerald-500/20 px-2 py-0.5 font-bold text-emerald-300">LIVE · WebRTC</span>
+                      <span class="font-mono text-slate-400">1080p · 30fps</span>
+                    </div>
+                    <div>
+                      <p class="text-xs font-bold text-white sm:text-sm">Driveway</p>
+                      <p class="text-[10px] text-slate-400">Clear</p>
+                    </div>
+                  </div>
+
+                  <div class="relative flex flex-col justify-between overflow-hidden rounded-xl border border-white/10 bg-gradient-to-br from-slate-800/60 via-slate-900 to-black p-3">
+                    <div class="flex items-center justify-between text-[10px]">
+                      <span class="rounded-full bg-emerald-500/20 px-2 py-0.5 font-bold text-emerald-300">LIVE · WebRTC</span>
+                      <span class="font-mono text-slate-400">720p · 25fps</span>
+                    </div>
+                    <div>
+                      <p class="text-xs font-bold text-white sm:text-sm">Backyard Garden</p>
+                      <p class="text-[10px] text-slate-400">Motion 14m ago</p>
+                    </div>
+                  </div>
+
+                  <div class="relative flex flex-col justify-between overflow-hidden rounded-xl border border-white/10 bg-gradient-to-br from-slate-800/70 via-slate-900 to-black p-3">
+                    <div class="flex items-center justify-between text-[10px]">
+                      <span class="rounded-full bg-sky-500/20 px-2 py-0.5 font-bold text-sky-300">LIVE · HLS</span>
+                      <span class="font-mono text-slate-400">720p</span>
+                    </div>
+                    <div>
+                      <p class="text-xs font-bold text-white sm:text-sm">Garage Interior</p>
+                      <p class="text-[10px] text-slate-400">Door Closed</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- SCREEN 3: LIVE ENERGY FLOW -->
+            <div data-screen-panel="energy" class="hidden h-full w-full">
+              <img data-real-screenshot alt="HASS TV Companion Live Energy Dashboard on Apple TV" class="hidden h-full w-full object-cover" />
+              <div data-interactive-ui class="flex h-full w-full flex-col justify-between bg-[linear-gradient(180deg,#0E141C_0%,#090C10_100%)] p-4 sm:p-6">
+                <!-- 4-Card KPI Strip -->
+                <div class="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+                  <div class="rounded-xl border border-white/10 bg-white/[0.04] p-3">
+                    <p class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Live Power</p>
+                    <p class="mt-1 font-mono text-lg font-bold text-amber-300 sm:text-xl">1.42 kW</p>
+                  </div>
+                  <div class="rounded-xl border border-white/10 bg-white/[0.04] p-3">
+                    <p class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Home Consumed</p>
+                    <p class="mt-1 font-mono text-lg font-bold text-white sm:text-xl">18.4 kWh</p>
+                  </div>
+                  <div class="rounded-xl border border-white/10 bg-white/[0.04] p-3">
+                    <p class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Self-Sufficiency</p>
+                    <p class="mt-1 font-mono text-lg font-bold text-emerald-300 sm:text-xl">74%</p>
+                  </div>
+                  <div class="rounded-xl border border-white/10 bg-white/[0.04] p-3">
+                    <p class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Est. Cost</p>
+                    <p class="mt-1 font-mono text-lg font-bold text-[#4CD0FA] sm:text-xl">€2.18</p>
+                  </div>
+                </div>
+
+                <!-- Animated Flow Diagram -->
+                <div class="relative my-3 flex flex-1 items-center justify-center rounded-2xl border border-white/[0.07] bg-white/[0.02] p-4">
+                  <svg class="h-full max-h-44 w-full max-w-xl" viewBox="0 0 560 180" fill="none" aria-label="Energy distribution flow between Solar, Grid, Home, and Battery">
+                    <line x1="120" y1="90" x2="440" y2="90" stroke="#18BCF2" stroke-opacity="0.45" stroke-width="3" class="energy-flow-line" />
+                    <line x1="280" y1="36" x2="440" y2="90" stroke="#F59E0B" stroke-opacity="0.6" stroke-width="3" class="energy-flow-line" />
+                    <line x1="280" y1="144" x2="440" y2="90" stroke="#10B981" stroke-opacity="0.55" stroke-width="3" class="energy-flow-line" />
+
+                    <!-- Solar -->
+                    <circle cx="280" cy="34" r="28" fill="#1E1A12" stroke="#F59E0B" stroke-width="2" />
+                    <text x="280" y="32" text-anchor="middle" fill="#FDE68A" font-size="11" font-weight="700">14.2</text>
+                    <text x="280" y="45" text-anchor="middle" fill="#94A3B8" font-size="8">SOLAR kWh</text>
+
+                    <!-- Grid -->
+                    <circle cx="96" cy="90" r="32" fill="#0F1B26" stroke="#18BCF2" stroke-width="2" />
+                    <text x="96" y="88" text-anchor="middle" fill="#E0F2FE" font-size="12" font-weight="700">4.8</text>
+                    <text x="96" y="102" text-anchor="middle" fill="#94A3B8" font-size="8">GRID kWh</text>
+
+                    <!-- Home -->
+                    <circle cx="464" cy="90" r="32" fill="#131D28" stroke="#4CD0FA" stroke-width="2" />
+                    <text x="464" y="88" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="700">18.4</text>
+                    <text x="464" y="102" text-anchor="middle" fill="#94A3B8" font-size="8">HOME kWh</text>
+
+                    <!-- Battery -->
+                    <circle cx="280" cy="146" r="28" fill="#0F1F1A" stroke="#10B981" stroke-width="2" />
+                    <text x="280" y="144" text-anchor="middle" fill="#A7F3D0" font-size="11" font-weight="700">6.1</text>
+                    <text x="280" y="157" text-anchor="middle" fill="#94A3B8" font-size="8">BATTERY</text>
+                  </svg>
+                </div>
+
+                <div class="flex items-center justify-between text-[11px] text-slate-400">
+                  <span>Today · 7 Days · 30 Days · Year</span>
+                  <span class="text-emerald-300">89% Low-CO₂ Grid Mix</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- SCREEN 4: OLED AMBIENT DISPLAY -->
+            <div data-screen-panel="ambient" class="hidden h-full w-full">
+              <img data-real-screenshot alt="HASS TV Companion OLED Ambient Wall-Display on Apple TV" class="hidden h-full w-full object-cover" />
+              <div data-interactive-ui class="flex h-full w-full flex-col justify-between bg-[radial-gradient(ellipse_at_bottom_left,rgba(24,188,242,0.14),transparent_55%),linear-gradient(180deg,#06080B_0%,#0A1118_100%)] p-6 sm:p-10">
+                <div class="flex items-center justify-between text-xs text-slate-400">
+                  <span>Alpine Home · OLED Pixel-Shift Active</span>
+                  <span>16°C · Partly Cloudy</span>
+                </div>
+                <div class="my-auto">
+                  <p class="font-mono text-5xl font-light tracking-tight text-white sm:text-7xl">20:45</p>
+                  <p class="mt-2 text-sm font-medium text-slate-400 sm:text-base">Sunday, December 6 · High 18° / Low 9°</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2.5 text-xs">
+                  <span class="rounded-full bg-white/[0.07] px-3.5 py-1.5 font-medium text-amber-300">3 Lights On</span>
+                  <span class="rounded-full bg-white/[0.07] px-3.5 py-1.5 font-medium text-sky-300">21.5°C Indoor</span>
+                  <span class="rounded-full bg-white/[0.07] px-3.5 py-1.5 font-medium text-emerald-300">Front Door Locked</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <p id="showcase-caption" class="mx-auto mt-4 max-w-2xl text-center text-sm text-slate-400">
+          Native Lovelace Sections, Mushroom, Bubble Card, and live countdown timers designed for 10-foot Apple TV legibility.
+        </p>
+      </div>
+    </section>
+
+    <!-- Core Capabilities -->
+    <section id="features" class="mx-auto max-w-6xl scroll-mt-24 px-6 py-20">
+      <div class="max-w-2xl">
+        <p class="text-xs font-bold uppercase tracking-[0.18em] text-[#18BCF2]">Capabilities</p>
+        <h2 class="mt-3 text-3xl font-bold tracking-[-0.025em] text-white sm:text-4xl">
+          Everything you love about Home Assistant, rebuilt for the Siri Remote.
+        </h2>
+      </div>
+
+      <div class="mt-12 grid gap-6 md:grid-cols-2">
+        <article class="glass-panel rounded-3xl p-8">
+          <h3 class="text-xl font-bold text-white">Authentic Lovelace &amp; 50+ HACS Cards</h3>
+          <p class="mt-3 text-sm leading-relaxed text-slate-400">
+            Renders your existing Home Assistant <code class="font-mono text-slate-200">sections</code>, <code class="font-mono text-slate-200">masonry</code>, <code class="font-mono text-slate-200">panel</code>, and <code class="font-mono text-slate-200">sidebar</code> dashboards with server themes and wallpapers—no YAML rewrite needed.
+          </p>
+          <p class="mt-4 text-xs leading-relaxed text-slate-500">
+            Includes dedicated native views for all 16 Mushroom cards, Bubble Card, Button Card JS templates, Power Flow Card Plus, Mini Media Player, Vacuum Card, Timer Bar, Auto-Entities, Battery State, Trash Card, Weather Radar, and ApexCharts.
+          </p>
+        </article>
+
+        <article class="glass-panel rounded-3xl p-8">
+          <h3 class="text-xl font-bold text-white">Sub-Second WebRTC Camera Walls &amp; Doorbell PiP</h3>
+          <p class="mt-3 text-sm leading-relaxed text-slate-400">
+            Watch up to 9 cameras across 2×2, 3×2, and 3×3 mosaics powered by native LiveKitWebRTC + Metal rendering with automatic HLS and snapshot fallback.
+          </p>
+          <p class="mt-4 text-xs leading-relaxed text-slate-500">
+            When a doorbell, motion, or person sensor triggers, a live Picture-in-Picture preview slides into the corner of your TV so you never miss a visitor.
+          </p>
+        </article>
+
+        <article class="glass-panel rounded-3xl p-8">
+          <h3 class="text-xl font-bold text-white">Live Energy Flow &amp; OLED Ambient Mode</h3>
+          <p class="mt-3 text-sm leading-relaxed text-slate-400">
+            Inspect real-time Solar, Grid, Battery, and Home energy distribution alongside active Watt consumers, estimated tariffs, and hourly-to-yearly Swift Charts.
+          </p>
+          <p class="mt-4 text-xs leading-relaxed text-slate-500">
+            Turn your Apple TV into a calm living-room wall display with OLED pixel-shift burn-in protection, live weather, and Apple TV Home Screen Top Shelf quick actions.
+          </p>
+        </article>
+
+        <article class="glass-panel rounded-3xl p-8">
+          <h3 class="text-xl font-bold text-white">Safe for Shared Living Rooms</h3>
+          <p class="mt-3 text-sm leading-relaxed text-slate-400">
+            Unlocking doors, disarming alarms, and opening garages are protected off by default. Enable View-Only Guest Mode or lock the app with a 4-digit Siri Remote passcode.
+          </p>
+          <p class="mt-4 text-xs leading-relaxed text-slate-500">
+            100% local LAN architecture: credentials stay in the Apple TV Keychain, with zero cloud relays, zero analytics, and a built-in Sample Home to test before connecting.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3-Step Setup -->
+    <section id="setup" class="mx-auto max-w-6xl scroll-mt-24 px-6 py-20">
+      <div class="glass-panel rounded-[32px] p-8 sm:p-12">
+        <div class="max-w-2xl">
+          <p class="text-xs font-bold uppercase tracking-[0.18em] text-[#18BCF2]">Setup in 30 Seconds</p>
+          <h2 class="mt-3 text-3xl font-bold tracking-[-0.025em] text-white sm:text-4xl">
+            No typing tokens with a TV remote.
+          </h2>
+        </div>
+
+        <ol class="mt-10 grid gap-8 md:grid-cols-3">
+          <li>
+            <span class="font-mono text-xs font-bold text-[#18BCF2]">01</span>
+            <h3 class="mt-2 text-lg font-bold text-white">Auto-Discover on LAN</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-400">
+              Launch HASS TV Companion on Apple TV. Bonjour automatically finds your Home Assistant server on your local network.
+            </p>
+          </li>
+          <li>
+            <span class="font-mono text-xs font-bold text-[#18BCF2]">02</span>
+            <h3 class="mt-2 text-lg font-bold text-white">Scan QR with iPhone</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-400">
+              Point your iPhone camera at the TV to sign in with one tap via Home Assistant OAuth—or paste a Long-Lived Access Token.
+            </p>
+          </li>
+          <li>
+            <span class="font-mono text-xs font-bold text-[#18BCF2]">03</span>
+            <h3 class="mt-2 text-lg font-bold text-white">Instant Living-Room Control</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-400">
+              Your existing Lovelace views, themes, areas, cameras, energy charts, and Assist voice pipelines appear immediately.
+            </p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="mx-auto max-w-4xl scroll-mt-24 px-6 py-20">
+      <div class="text-center">
+        <p class="text-xs font-bold uppercase tracking-[0.18em] text-[#18BCF2]">FAQ</p>
+        <h2 class="mt-3 text-3xl font-bold tracking-[-0.025em] text-white sm:text-4xl">
+          Common questions
+        </h2>
+      </div>
+
+      <div class="mt-10 space-y-3">
+        <details class="glass-panel group rounded-2xl p-6" open>
+          <summary class="flex cursor-pointer items-center justify-between text-base font-semibold text-white">
+            <span>Does HASS TV Companion collect any data or require a cloud subscription?</span>
+            <svg class="faq-chevron h-5 w-5 text-slate-400 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </summary>
+          <p class="mt-3 text-sm leading-relaxed text-slate-400">
+            No. HASS TV Companion connects directly from your Apple TV to your own Home Assistant server. It collects zero telemetry, zero analytics, and never routes traffic through third-party servers.
+          </p>
+        </details>
+
+        <details class="glass-panel group rounded-2xl p-6">
+          <summary class="flex cursor-pointer items-center justify-between text-base font-semibold text-white">
+            <span>Do I need to build a separate Apple TV dashboard in Home Assistant?</span>
+            <svg class="faq-chevron h-5 w-5 text-slate-400 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </summary>
+          <p class="mt-3 text-sm leading-relaxed text-slate-400">
+            No. Your existing Lovelace dashboards, themes, wallpapers, and 50+ HACS custom cards render natively out of the box—and you can customize per-dashboard column density or browse your HA Themes and Media folders right in Settings.
+          </p>
+        </details>
+
+        <details class="glass-panel group rounded-2xl p-6">
+          <summary class="flex cursor-pointer items-center justify-between text-base font-semibold text-white">
+            <span>Can I test the app before connecting my Home Assistant server?</span>
+            <svg class="faq-chevron h-5 w-5 text-slate-400 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </summary>
+          <p class="mt-3 text-sm leading-relaxed text-slate-400">
+            Yes. Select <strong>Try Sample Home</strong> on the onboarding screen to explore a fully interactive demo home with lights, thermostats, timers, weather, and rooms immediately.
+          </p>
+        </details>
+
+        <details class="glass-panel group rounded-2xl p-6">
+          <summary class="flex cursor-pointer items-center justify-between text-base font-semibold text-white">
+            <span>Why does the App Store list Camera / Microphone privacy descriptions?</span>
+            <svg class="faq-chevron h-5 w-5 text-slate-400 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </summary>
+          <p class="mt-3 text-sm leading-relaxed text-slate-400">
+            HASS TV Companion bundles the native LiveKitWebRTC framework to play sub-second WebRTC feeds from your Home Assistant security cameras. Apple requires those purpose strings whenever WebRTC libraries are linked; the app never records or transmits camera or microphone audio from your Apple TV.
+          </p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-white/[0.06] py-12">
+    <div class="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-6 md:flex-row md:items-center">
+      <div>
+        <div class="flex items-center gap-2.5">
+          <img src="/app-icon.jpg" alt="HASS TV Companion" class="h-7 w-7 rounded-lg object-cover" />
+          <span class="text-sm font-bold text-white">HASS TV Companion</span>
+        </div>
+        <p class="mt-2 max-w-md text-xs leading-relaxed text-slate-500">
+          Independent third-party Apple TV companion app. Home Assistant is a trademark of the Open Home Foundation.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-6 text-xs font-medium text-slate-400">
+        <a href="/privacy.html" id="footer-privacy" class="transition hover:text-white">Privacy Policy</a>
+        <a href="/terms.html" id="footer-terms" class="transition hover:text-white">Terms &amp; Conditions</a>
+        <a href="/llms.txt" class="transition hover:text-white">llms.txt</a>
+        <a href="mailto:support@delattre.me" class="transition hover:text-white">Support</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
