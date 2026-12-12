@@ -76,18 +76,21 @@
   border-color: rgba(255, 255, 255, 0.15);
 }
 
-.tab-btn[aria-selected="true"] {
+.tab-btn[aria-selected="true"],
+.tab-btn[aria-pressed="true"] {
   background-color: #F4F7FA;
   color: #090C10;
 }
 
-.tab-btn[aria-selected="false"] {
+.tab-btn[aria-selected="false"],
+.tab-btn[aria-pressed="false"] {
   background-color: rgba(255, 255, 255, 0.05);
   color: #9CA8B8;
   border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-.tab-btn[aria-selected="false"]:hover {
+.tab-btn[aria-selected="false"]:hover,
+.tab-btn[aria-pressed="false"]:hover {
   background-color: rgba(255, 255, 255, 0.09);
   color: #F4F7FA;
 }
