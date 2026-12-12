@@ -25,7 +25,7 @@ Tight crops taken from 3840×2160 Apple TV 4K simulator captures of HASS TV Comp
 | `media-control-dark.png`, `-light` | `media-control` (fictional show) | Sample |
 | `security-tiles-dark.png`, `-light` | Lock, garage and alarm tiles | Sample |
 | `room-summary-dark.png`, `-light` | Room summary cards with climate, status chips and actions (room photo blurred) | Real |
-| `camera-card.png` | Advanced camera card with Live and Mosaic controls (feed blurred) | Real |
+| `camera-card.png` | Advanced camera card with three feeds and Live / Mosaic controls (feeds lightly blurred, approved by the owner) | Real |
 | `badges-dark.png`, `-light` | Dashboard badges row (alarm, smoke, lights, heating, power, tariff) | Real |
 | `energy-kpis.png` | Energy live power, consumption, grid and cost (€) | Real |
 | `energy-power-flow.png` | Energy distribution flow, self-sufficiency and grid balance | Real |
