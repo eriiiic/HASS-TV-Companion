@@ -75,7 +75,7 @@ const COMPATIBLE_CARDS = [
   { yaml: 'badges', wide: true, img: 'badges', variants: true, name: 'View Badges', category: 'core', desc: 'Entity, state-label and template badges across the top of a view, with live states.' },
   { yaml: 'heading', name: 'Section Heading', category: 'core', desc: 'Lovelace Sections headers with interactive entity badges.' },
   { yaml: 'area', name: 'Area Card', category: 'core', desc: 'Room summary with live climate sensors and quick navigation.' },
-  { yaml: 'picture-entity', name: 'Picture / Picture Entity', category: 'cameras', desc: 'Live camera snapshots and authenticated Home Assistant artwork.' },
+  { yaml: 'picture-entity', wide: true, img: 'camera-mosaic', name: 'Picture / Picture Entity', category: 'cameras', desc: 'Live camera snapshots and authenticated Home Assistant artwork.' },
   { yaml: 'picture-glance', name: 'Picture Glance / Elements', category: 'cameras', desc: 'Live camera or photo background with interactive overlay controls.' },
   { yaml: 'history-graph', name: 'History & Statistics Graph', category: 'core', desc: 'Native Swift Charts time-series lines and state timelines.' },
   { yaml: 'alarm-panel', name: 'Alarm Panel', category: 'core', desc: 'Protected arm/disarm controls with optional Guest-Room guard.' },
