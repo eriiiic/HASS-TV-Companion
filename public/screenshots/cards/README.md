@@ -26,7 +26,8 @@ Tight crops taken from 3840×2160 Apple TV 4K simulator captures of HASS TV Comp
 | `security-tiles-dark.png`, `-light` | Lock, garage and alarm tiles | Sample |
 | `room-summary-dark.png`, `-light` | Room summary cards with climate, status chips and actions (room photo blurred) | Real |
 | `camera-card.png` | Advanced camera card with Live and Mosaic controls (feed blurred) | Real |
+| `badges-dark.png`, `-light` | Dashboard badges row (alarm, smoke, lights, heating, power, tariff) | Real |
 | `energy-kpis.png` | Energy live power, consumption, grid and cost (€) | Real |
 | `energy-power-flow.png` | Energy distribution flow, self-sufficiency and grid balance | Real |
 
-Not included yet: the badges strip and the real weather card. They still show raw attribute text ("options, device_class") in this build.
+The real weather card is left out on purpose: its own dashboard template prints "options, device_class".
