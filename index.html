@@ -38,7 +38,6 @@
         "operatingSystem": "tvOS 26",
         "applicationCategory": "LifestyleApplication",
         "url": "https://HASSTVCompanion.delattre.me/",
-        "downloadUrl": "https://apps.apple.com/app/id6761837712",
         "image": "https://HASSTVCompanion.delattre.me/images/hero-living-room.jpg",
         "description": "Native Apple TV companion app for Home Assistant featuring authentic Lovelace and 55+ HACS cards, sub-second LiveKitWebRTC multi-camera walls, real-time Energy flow, Doorbell PiP alerts, Guest-Room security, and 100% local LAN privacy.",
         "featureList": [
@@ -50,7 +49,9 @@
           "Visual Home Assistant Theme & Media background image picker",
           "One-tap Home Assistant OAuth QR pairing and Bonjour local discovery",
           "Guest-room View-Only Mode, Unlock/Disarm protection, and Keychain-backed 4-digit App Passcode",
-          "OLED-safe Ambient Wall-Display mode and Apple TV Home Screen Top Shelf",
+          "OLED-safe Ambient Wall-Display mode and Apple TV Home Screen Top Shelf with favorite scenes",
+          "Favorites row, one-press Assist, home switcher, and arrangeable TV layout",
+          "Home Assistant notifications on Apple TV via the mobile_app integration",
           "Zero telemetry, zero cloud relay, 100% direct local Home Assistant connection"
         ],
         "offers": {
@@ -113,6 +114,7 @@
       <nav aria-label="Primary navigation" class="hidden items-center gap-7 text-sm font-medium text-slate-400 md:flex">
         <a href="#showcase" class="transition hover:text-white">Screenshots</a>
         <a href="#walkthrough" class="transition hover:text-white">Highlights</a>
+        <a href="#new" class="transition hover:text-white">New in 3.0</a>
         <a href="#cards" class="transition hover:text-white">Compatible Cards</a>
         <a href="#setup" class="transition hover:text-white">Setup</a>
         <a href="#faq" class="transition hover:text-white">FAQ</a>
@@ -122,12 +124,10 @@
 
       <a
         id="nav-download-cta"
-        href="https://apps.apple.com/app/id6761837712"
-        target="_blank"
-        rel="noopener noreferrer"
+        href="#new"
         class="inline-flex items-center gap-2 rounded-full bg-[#18BCF2] px-4 py-2 text-sm font-semibold text-[#06121A] transition hover:bg-[#4CD0FA]"
       >
-        <span>App Store</span>
+        <span>Coming soon</span>
         <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7V16" />
         </svg>
@@ -149,15 +149,13 @@
         <div class="mt-9 flex flex-wrap items-center justify-center gap-4">
           <a
             id="hero-download-cta"
-            href="https://apps.apple.com/app/id6761837712"
-            target="_blank"
-            rel="noopener noreferrer"
+            href="#new"
             class="inline-flex items-center gap-2.5 rounded-full bg-white px-7 py-3.5 text-sm font-bold text-[#090C10] transition hover:bg-slate-200"
           >
             <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.68-.83 1.14-1.99 1.01-3.15-.98.04-2.17.65-2.87 1.48-.63.72-1.18 1.9-1.03 3.03 1.1.08 2.21-.53 2.89-1.36z"/>
             </svg>
-            <span>Download for Apple TV</span>
+            <span>Coming soon to the App Store</span>
           </a>
 
           <a
@@ -178,13 +176,15 @@
       <div class="mt-12 overflow-hidden rounded-[28px] border border-white/10 shadow-[0_40px_100px_-24px_rgba(0,0,0,0.85)]">
         <div class="relative aspect-video w-full">
           <img
-            src="/images/hero-living-room.jpg"
-            alt="HASS TV Companion running on a wall-mounted OLED 4K Apple TV in a modern living room"
+            src="/images/hero-ambient.webp"
+            srcset="/images/hero-ambient.webp 1376w, /images/hero-ambient@2x.webp 2752w"
+            sizes="(min-width: 1152px) 1104px, 100vw"
+            alt="HASS TV Companion in Ambient mode on a wall-mounted TV in a living room: clock, weather and a doorbell camera"
             class="h-full w-full object-cover"
           />
           <div class="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#090C10]/90 via-[#090C10]/30 to-transparent"></div>
           <div class="absolute inset-x-0 bottom-0 flex flex-wrap items-center justify-between gap-4 px-6 py-5 text-xs font-medium text-slate-300 sm:px-8">
-            <span>Designed for 10-foot viewing on Apple TV 4K · tvOS 26 Liquid Glass</span>
+            <span>Ambient mode: clock, weather, home status and your doorbell camera, always on</span>
             <span class="font-mono text-[#4CD0FA]">100% Local LAN · Zero Cloud Relay</span>
           </div>
         </div>
@@ -234,351 +234,38 @@
 
           <!-- SCREEN 1: LOVELACE DASHBOARD -->
           <div data-screen-panel="dashboard" class="h-full w-full">
-            <img data-real-screenshot alt="HASS TV Companion Lovelace Dashboard on Apple TV" class="hidden h-full w-full object-cover" />
-            <div data-interactive-ui class="relative flex h-full w-full flex-col justify-between overflow-hidden p-4 sm:p-7">
-              <img src="/images/ambient-alpine.jpg" alt="" aria-hidden="true" class="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-35" />
-              <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#090C10]/70 via-[#090C10]/55 to-[#090C10]/85"></div>
-
-              <div class="relative flex items-center justify-between gap-3">
-                <div class="flex items-center gap-2">
-                  <span class="rounded-full bg-[#18BCF2] px-3.5 py-1 text-[11px] font-bold text-[#06121A]">Home</span>
-                  <span class="hidden rounded-full bg-white/[0.08] px-3 py-1 text-[11px] font-medium text-slate-200 backdrop-blur-md sm:inline">Climate</span>
-                  <span class="hidden rounded-full bg-white/[0.08] px-3 py-1 text-[11px] font-medium text-slate-200 backdrop-blur-md sm:inline">Security</span>
-                  <span class="hidden rounded-full bg-white/[0.08] px-3 py-1 text-[11px] font-medium text-slate-200 backdrop-blur-md md:inline">Media</span>
-                </div>
-                <div class="flex items-center gap-2 text-[11px] text-slate-200">
-                  <span class="rounded-full bg-emerald-500/20 px-2.5 py-1 font-semibold text-emerald-300 backdrop-blur-md">21.5°C Indoor</span>
-                  <span class="hidden rounded-full bg-white/[0.09] px-2.5 py-1 font-mono sm:inline">20:45</span>
-                </div>
-              </div>
-
-              <div class="relative my-auto grid grid-cols-2 gap-3 py-3 sm:grid-cols-3 sm:gap-4">
-                <button type="button" id="demo-light-toggle" aria-pressed="true" class="tv-tile cursor-pointer rounded-2xl p-3.5 text-left backdrop-blur-xl sm:p-4">
-                  <div class="flex items-center justify-between">
-                    <span id="demo-light-dot" class="h-3 w-3 rounded-full bg-ha-amber transition"></span>
-                    <span class="text-[10px] font-medium uppercase tracking-wider text-slate-400">Tap to toggle</span>
-                  </div>
-                  <p class="mt-3 text-sm font-semibold text-white">Living Ceiling</p>
-                  <p id="demo-light-status" class="mt-0.5 text-xs font-medium text-amber-300">On · 78%</p>
-                </button>
-
-                <div class="tv-tile rounded-2xl p-3.5 backdrop-blur-xl sm:p-4">
-                  <div class="flex items-center justify-between">
-                    <span class="text-[10px] font-semibold uppercase tracking-wider text-orange-300">Heating</span>
-                    <span class="font-mono text-xs text-slate-300">21.4°</span>
-                  </div>
-                  <p class="mt-2 font-mono text-2xl font-bold text-white sm:text-3xl">22.0°C</p>
-                  <p class="mt-0.5 text-xs text-slate-300">Living Thermostat</p>
-                </div>
-
-                <div class="tv-tile rounded-2xl p-3.5 backdrop-blur-xl sm:p-4">
-                  <div class="flex items-center justify-between">
-                    <span class="text-[10px] font-semibold uppercase tracking-wider text-amber-300">Live Timer</span>
-                    <span class="h-2 w-2 rounded-full bg-amber-400"></span>
-                  </div>
-                  <p id="demo-timer-value" class="mt-2 font-mono text-2xl font-bold text-white sm:text-3xl">14:32</p>
-                  <p class="mt-0.5 text-xs text-slate-300">Kitchen Pasta Timer</p>
-                </div>
-
-                <div class="tv-tile rounded-2xl p-3.5 backdrop-blur-xl sm:p-4">
-                  <div class="flex items-center justify-between">
-                    <span class="rounded-md bg-emerald-500/20 px-2 py-0.5 text-[10px] font-semibold text-emerald-300">Locked</span>
-                    <span class="text-[10px] text-slate-400">Protected</span>
-                  </div>
-                  <p class="mt-3 text-sm font-semibold text-white">Front Door</p>
-                  <p class="mt-0.5 text-xs text-slate-300">Alarm Armed Home</p>
-                </div>
-
-                <div class="tv-tile col-span-1 rounded-2xl p-3.5 backdrop-blur-xl sm:col-span-2 sm:p-4">
-                  <div class="flex items-center justify-between gap-3">
-                    <div>
-                      <p class="text-[10px] font-semibold uppercase tracking-wider text-[#4CD0FA]">Now Playing · Living Room Apple TV</p>
-                      <p class="mt-1 text-sm font-bold text-white sm:text-base">Evening Jazz Mix</p>
-                      <p class="text-xs text-slate-300">Living Room Speaker · Volume 45%</p>
-                    </div>
-                    <div class="hidden items-center gap-2 sm:flex">
-                      <span class="rounded-full bg-white/[0.10] px-3 py-1.5 text-xs font-semibold text-white">Prev</span>
-                      <span class="rounded-full bg-[#18BCF2] px-3.5 py-1.5 text-xs font-bold text-[#06121A]">Pause</span>
-                      <span class="rounded-full bg-white/[0.10] px-3 py-1.5 text-xs font-semibold text-white">Next</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="relative flex items-center justify-between text-[11px] text-slate-400">
-                <span>Dashboards · Areas · Cameras · Energy · Assist · Settings</span>
-                <span class="hidden sm:inline">Home Assistant 2026 · Local WebSocket</span>
-              </div>
-            </div>
+            <img src="/screenshots/dashboard.webp" srcset="/screenshots/dashboard.webp 1920w, /screenshots/dashboard@2x.webp 3840w" sizes="(min-width: 1152px) 1104px, 100vw" alt="A real Lovelace sections dashboard with room cards, badges, a camera and weather, shown in HASS TV Companion on Apple TV" loading="eager" decoding="async" class="h-full w-full object-cover" />
+            
           </div>
 
           <!-- SCREEN 2: MULTI-CAMERA WEBRTC WALL -->
           <div data-screen-panel="cameras" class="hidden h-full w-full">
-            <img data-real-screenshot alt="HASS TV Companion WebRTC Multi-Camera Wall on Apple TV" class="hidden h-full w-full object-cover" />
-            <div data-interactive-ui class="flex h-full w-full flex-col justify-between bg-[#080C10] p-4 sm:p-6">
-              <div class="flex items-center justify-between">
-                <span class="text-sm font-bold text-white sm:text-base">Cameras · 2×2 WebRTC Wall</span>
-                <div class="flex items-center gap-2 text-[11px]">
-                  <span class="rounded-full bg-emerald-500/20 px-2.5 py-1 font-semibold text-emerald-300">LiveKitWebRTC · &lt;0.5s</span>
-                  <span class="hidden rounded-full bg-white/[0.08] px-2.5 py-1 text-slate-300 sm:inline">4/4 Hardware Decoders</span>
-                </div>
-              </div>
-
-              <div class="mt-3 grid flex-1 grid-cols-2 gap-3">
-                <!-- Real Photographic Front Doorbell Feed -->
-                <div class="relative flex flex-col justify-between overflow-hidden rounded-xl border border-white/15 p-3">
-                  <img src="/images/cam-front-door.jpg" alt="Front Doorbell live WebRTC camera feed" class="absolute inset-0 h-full w-full object-cover" />
-                  <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/35"></div>
-                  <div class="relative flex items-center justify-between text-[10px]">
-                    <span class="rounded-full bg-emerald-500/85 px-2 py-0.5 font-bold text-[#04140D]">LIVE · WebRTC</span>
-                    <span class="rounded bg-black/50 px-1.5 py-0.5 font-mono text-white">1080p · 30fps</span>
-                  </div>
-                  <div class="relative">
-                    <p class="text-xs font-bold text-white sm:text-sm">Front Doorbell</p>
-                    <p class="text-[10px] text-amber-300">Visitor detected · Doorbell PiP active</p>
-                  </div>
-                </div>
-
-                <div class="relative flex flex-col justify-between overflow-hidden rounded-xl border border-white/10 p-3">
-                  <img src="/images/hero-living-room.jpg" alt="Living Room camera feed" class="absolute inset-0 h-full w-full object-cover brightness-90" />
-                  <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/35"></div>
-                  <div class="relative flex items-center justify-between text-[10px]">
-                    <span class="rounded-full bg-emerald-500/85 px-2 py-0.5 font-bold text-[#04140D]">LIVE · WebRTC</span>
-                    <span class="rounded bg-black/50 px-1.5 py-0.5 font-mono text-white">1080p · 28fps</span>
-                  </div>
-                  <div class="relative">
-                    <p class="text-xs font-bold text-white sm:text-sm">Living Room</p>
-                    <p class="text-[10px] text-slate-300">Clear · Audio Muted</p>
-                  </div>
-                </div>
-
-                <div class="relative flex flex-col justify-between overflow-hidden rounded-xl border border-white/10 p-3">
-                  <img src="/images/ambient-alpine.jpg" alt="Terrace & Garden camera feed" class="absolute inset-0 h-full w-full object-cover brightness-90" />
-                  <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/35"></div>
-                  <div class="relative flex items-center justify-between text-[10px]">
-                    <span class="rounded-full bg-emerald-500/85 px-2 py-0.5 font-bold text-[#04140D]">LIVE · WebRTC</span>
-                    <span class="rounded bg-black/50 px-1.5 py-0.5 font-mono text-white">720p · 25fps</span>
-                  </div>
-                  <div class="relative">
-                    <p class="text-xs font-bold text-white sm:text-sm">Alpine Terrace</p>
-                    <p class="text-[10px] text-slate-300">Motion 14m ago</p>
-                  </div>
-                </div>
-
-                <div class="relative flex flex-col justify-between overflow-hidden rounded-xl border border-white/10 bg-gradient-to-br from-slate-800/80 via-slate-900 to-black p-3">
-                  <div class="flex items-center justify-between text-[10px]">
-                    <span class="rounded-full bg-sky-500/25 px-2 py-0.5 font-bold text-sky-300">LIVE · HLS</span>
-                    <span class="font-mono text-slate-400">720p</span>
-                  </div>
-                  <div>
-                    <p class="text-xs font-bold text-white sm:text-sm">Garage Interior</p>
-                    <p class="text-[10px] text-slate-400">Garage Door Closed · Protected</p>
-                  </div>
-                </div>
-              </div>
-            </div>
+            <img src="/screenshots/cameras.webp" srcset="/screenshots/cameras.webp 1920w, /screenshots/cameras@2x.webp 3840w" sizes="(min-width: 1152px) 1104px, 100vw" alt="Cameras tab with a five-camera wall, Mosaic and Patrol controls" loading="lazy" decoding="async" class="h-full w-full object-cover" />
+            
           </div>
 
           <!-- SCREEN 3: LIVE ENERGY FLOW -->
           <div data-screen-panel="energy" class="hidden h-full w-full">
-            <img data-real-screenshot alt="HASS TV Companion Live Energy Dashboard on Apple TV" class="hidden h-full w-full object-cover" />
-            <div data-interactive-ui class="flex h-full w-full flex-col justify-between bg-[linear-gradient(180deg,#0E141C_0%,#090C10_100%)] p-4 sm:p-6">
-              <div class="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-                <div class="rounded-xl border border-white/10 bg-white/[0.04] p-3">
-                  <p class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Live Power</p>
-                  <p class="mt-1 font-mono text-lg font-bold text-amber-300 sm:text-xl">1.42 kW</p>
-                </div>
-                <div class="rounded-xl border border-white/10 bg-white/[0.04] p-3">
-                  <p class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Home Consumed</p>
-                  <p class="mt-1 font-mono text-lg font-bold text-white sm:text-xl">18.4 kWh</p>
-                </div>
-                <div class="rounded-xl border border-white/10 bg-white/[0.04] p-3">
-                  <p class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Self-Sufficiency</p>
-                  <p class="mt-1 font-mono text-lg font-bold text-emerald-300 sm:text-xl">74%</p>
-                </div>
-                <div class="rounded-xl border border-white/10 bg-white/[0.04] p-3">
-                  <p class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Est. Cost</p>
-                  <p class="mt-1 font-mono text-lg font-bold text-[#4CD0FA] sm:text-xl">€2.18</p>
-                </div>
-              </div>
-
-              <div class="my-3 grid flex-1 grid-cols-1 gap-3 sm:grid-cols-2">
-                <div class="flex items-center justify-center rounded-2xl border border-white/[0.07] bg-white/[0.02] p-3">
-                  <svg class="h-full max-h-40 w-full" viewBox="0 0 360 170" fill="none" aria-label="Energy flow diagram">
-                    <line x1="76" y1="85" x2="284" y2="85" stroke="#18BCF2" stroke-opacity="0.5" stroke-width="3" class="energy-flow-line" />
-                    <line x1="180" y1="34" x2="284" y2="85" stroke="#F59E0B" stroke-opacity="0.65" stroke-width="3" class="energy-flow-line" />
-                    <line x1="180" y1="136" x2="284" y2="85" stroke="#10B981" stroke-opacity="0.6" stroke-width="3" class="energy-flow-line" />
-                    <circle cx="180" cy="30" r="24" fill="#1E1A12" stroke="#F59E0B" stroke-width="2" />
-                    <text x="180" y="34" text-anchor="middle" fill="#FDE68A" font-size="10" font-weight="700">14.2</text>
-                    <circle cx="62" cy="85" r="26" fill="#0F1B26" stroke="#18BCF2" stroke-width="2" />
-                    <text x="62" y="89" text-anchor="middle" fill="#E0F2FE" font-size="10" font-weight="700">4.8</text>
-                    <circle cx="298" cy="85" r="26" fill="#131D28" stroke="#4CD0FA" stroke-width="2" />
-                    <text x="298" y="89" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="700">18.4</text>
-                    <circle cx="180" cy="140" r="24" fill="#0F1F1A" stroke="#10B981" stroke-width="2" />
-                    <text x="180" y="144" text-anchor="middle" fill="#A7F3D0" font-size="10" font-weight="700">6.1</text>
-                  </svg>
-                </div>
-
-                <!-- Stacked Hourly Chart Preview -->
-                <div class="hidden flex-col justify-between rounded-2xl border border-white/[0.07] bg-white/[0.02] p-4 sm:flex">
-                  <div class="flex items-center justify-between text-[10px]">
-                    <span class="font-semibold text-white">Hourly Usage · Peak 2.8 kWh</span>
-                    <span class="text-slate-400">Grid + Solar</span>
-                  </div>
-                  <div class="flex h-28 items-end gap-2 pt-3">
-                    <div class="flex flex-1 flex-col justify-end gap-0.5 h-full"><div class="h-[22%] rounded-t bg-sky-400/80"></div></div>
-                    <div class="flex flex-1 flex-col justify-end gap-0.5 h-full"><div class="h-[34%] rounded-t bg-sky-400/80"></div></div>
-                    <div class="flex flex-1 flex-col justify-end gap-0.5 h-full"><div class="h-[28%] rounded-t bg-amber-400/85"></div><div class="h-[22%] bg-sky-400/80"></div></div>
-                    <div class="flex flex-1 flex-col justify-end gap-0.5 h-full"><div class="h-[52%] rounded-t bg-amber-400/85"></div><div class="h-[18%] bg-sky-400/80"></div></div>
-                    <div class="flex flex-1 flex-col justify-end gap-0.5 h-full"><div class="h-[68%] rounded-t bg-amber-400/85"></div><div class="h-[12%] bg-sky-400/80"></div></div>
-                    <div class="flex flex-1 flex-col justify-end gap-0.5 h-full"><div class="h-[58%] rounded-t bg-amber-400/85"></div><div class="h-[20%] bg-sky-400/80"></div></div>
-                    <div class="flex flex-1 flex-col justify-end gap-0.5 h-full"><div class="h-[24%] rounded-t bg-amber-400/85"></div><div class="h-[46%] bg-sky-400/80"></div></div>
-                    <div class="flex flex-1 flex-col justify-end gap-0.5 h-full"><div class="h-[54%] rounded-t bg-sky-400/80"></div></div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="flex items-center justify-between text-[11px] text-slate-400">
-                <span>Today · 7 Days · 30 Days · Year</span>
-                <span class="text-emerald-300">89% Low-CO₂ Grid Mix · Live Watt Consumers</span>
-              </div>
-            </div>
+            <img src="/screenshots/energy.webp" srcset="/screenshots/energy.webp 1920w, /screenshots/energy@2x.webp 3840w" sizes="(min-width: 1152px) 1104px, 100vw" alt="Energy tab with live power, cost, distribution flow and hourly usage" loading="lazy" decoding="async" class="h-full w-full object-cover" />
+            
           </div>
 
           <!-- SCREEN 4: ROOMS & AREAS -->
           <div data-screen-panel="areas" class="hidden h-full w-full">
-            <img data-real-screenshot alt="HASS TV Companion Rooms and Areas Browser on Apple TV" class="hidden h-full w-full object-cover" />
-            <div data-interactive-ui class="flex h-full w-full flex-col justify-between bg-[linear-gradient(180deg,#0E151E_0%,#090C10_100%)] p-4 sm:p-7">
-              <div class="flex items-center justify-between">
-                <div>
-                  <p class="text-sm font-bold text-white sm:text-base">Areas · Ground Floor</p>
-                  <p class="text-[11px] text-slate-400">Organized automatically from your Home Assistant Floors &amp; Labels</p>
-                </div>
-                <div class="hidden gap-2 text-[11px] sm:flex">
-                  <span class="rounded-full bg-[#18BCF2] px-3 py-1 font-bold text-[#06121A]">All Rooms</span>
-                  <span class="rounded-full bg-white/[0.07] px-3 py-1 text-slate-300">Living Spaces</span>
-                  <span class="rounded-full bg-white/[0.07] px-3 py-1 text-slate-300">Security</span>
-                </div>
-              </div>
-
-              <div class="my-auto grid grid-cols-2 gap-3 py-3 sm:grid-cols-3 sm:gap-4">
-                <div class="tv-tile rounded-2xl p-4">
-                  <p class="text-sm font-bold text-white">Living Room</p>
-                  <p class="mt-1 font-mono text-xs text-sky-300">21.4°C · 48%</p>
-                  <p class="mt-3 text-[11px] text-amber-300">2 Lights On · Apple TV Playing</p>
-                </div>
-                <div class="tv-tile rounded-2xl p-4">
-                  <p class="text-sm font-bold text-white">Kitchen</p>
-                  <p class="mt-1 font-mono text-xs text-sky-300">20.8°C · 52%</p>
-                  <p class="mt-3 text-[11px] text-amber-300">Pasta Timer 14:32</p>
-                </div>
-                <div class="tv-tile rounded-2xl p-4">
-                  <p class="text-sm font-bold text-white">Master Bedroom</p>
-                  <p class="mt-1 font-mono text-xs text-sky-300">19.6°C · 50%</p>
-                  <p class="mt-3 text-[11px] text-slate-400">All Lights Off · Blinds Closed</p>
-                </div>
-                <div class="tv-tile rounded-2xl p-4">
-                  <p class="text-sm font-bold text-white">Garage</p>
-                  <p class="mt-1 font-mono text-xs text-slate-400">15.2°C</p>
-                  <p class="mt-3 text-[11px] text-emerald-300">Door Closed · EV 82%</p>
-                </div>
-                <div class="tv-tile rounded-2xl p-4">
-                  <p class="text-sm font-bold text-white">Garden &amp; Patio</p>
-                  <p class="mt-1 font-mono text-xs text-sky-300">16.5°C Outdoor</p>
-                  <p class="mt-3 text-[11px] text-amber-300">Path Lights On</p>
-                </div>
-                <div class="tv-tile rounded-2xl p-4">
-                  <p class="text-sm font-bold text-white">Home Office</p>
-                  <p class="mt-1 font-mono text-xs text-sky-300">21.0°C · 45%</p>
-                  <p class="mt-3 text-[11px] text-slate-400">Desk Plug 42 W</p>
-                </div>
-              </div>
-
-              <div class="flex items-center justify-between text-[11px] text-slate-500">
-                <span>Tap any room for thermostats, live room cameras, and All Lights On/Off</span>
-                <span class="hidden sm:inline">← Areas Back Navigation</span>
-              </div>
-            </div>
+            <img src="/screenshots/areas.webp" srcset="/screenshots/areas.webp 1920w, /screenshots/areas@2x.webp 3840w" sizes="(min-width: 1152px) 1104px, 100vw" alt="Areas tab with rooms grouped by floor, showing temperature and humidity" loading="lazy" decoding="async" class="h-full w-full object-cover" />
+            
           </div>
 
           <!-- SCREEN 5: OLED AMBIENT DISPLAY -->
           <div data-screen-panel="ambient" class="hidden h-full w-full">
-            <img data-real-screenshot alt="HASS TV Companion OLED Ambient Wall-Display on Apple TV" class="hidden h-full w-full object-cover" />
-            <div data-interactive-ui class="relative flex h-full w-full flex-col justify-between overflow-hidden p-6 sm:p-10">
-              <img src="/images/ambient-alpine.jpg" alt="Twilight alpine mountain backdrop" class="absolute inset-0 h-full w-full object-cover" />
-              <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/35 to-black/45"></div>
-              <div class="relative flex items-center justify-between text-xs text-slate-200">
-                <span>Alpine Home · OLED Pixel-Shift Active</span>
-                <span>16°C · Partly Cloudy</span>
-              </div>
-              <div class="relative my-auto">
-                <p class="font-mono text-5xl font-light tracking-tight text-white drop-shadow sm:text-7xl">20:45</p>
-                <p class="mt-2 text-sm font-medium text-slate-200 sm:text-base">Sunday, December 6 · High 18° / Low 9°</p>
-              </div>
-              <div class="relative flex flex-wrap items-center gap-2.5 text-xs">
-                <span class="rounded-full bg-black/50 px-3.5 py-1.5 font-medium text-amber-300 backdrop-blur-md">3 Lights On</span>
-                <span class="rounded-full bg-black/50 px-3.5 py-1.5 font-medium text-sky-300 backdrop-blur-md">21.5°C Indoor</span>
-                <span class="rounded-full bg-black/50 px-3.5 py-1.5 font-medium text-emerald-300 backdrop-blur-md">Front Door Locked</span>
-              </div>
-            </div>
+            <img src="/screenshots/ambient.webp" srcset="/screenshots/ambient.webp 1920w, /screenshots/ambient@2x.webp 3840w" sizes="(min-width: 1152px) 1104px, 100vw" alt="Ambient mode with a large clock, weather forecast, home status and a doorbell camera picture-in-picture" loading="lazy" decoding="async" class="h-full w-full object-cover" />
+            
           </div>
 
           <!-- SCREEN 6: SETTINGS & VISUAL BACKGROUND PICKER -->
           <div data-screen-panel="settings" class="hidden h-full w-full">
-            <img data-real-screenshot alt="HASS TV Companion Settings and Visual Background Gallery on Apple TV" class="hidden h-full w-full object-cover" />
-            <div data-interactive-ui class="grid h-full w-full grid-cols-12 gap-4 bg-[#0A0E14] p-4 sm:p-6">
-              <!-- Left Grouped Sidebar -->
-              <div class="col-span-4 flex flex-col gap-2 border-r border-white/[0.07] pr-3">
-                <div class="rounded-xl bg-white/[0.06] p-2.5">
-                  <p class="text-xs font-bold text-white">Settings</p>
-                  <p class="text-[10px] text-emerald-300">● Home Assistant 2026.12</p>
-                </div>
-                <p class="mt-1 text-[9px] font-bold uppercase tracking-wider text-slate-500">Experience</p>
-                <div class="rounded-lg bg-white/[0.03] px-2.5 py-1.5 text-[11px] text-slate-300">General</div>
-                <div class="flex items-center gap-2 rounded-lg bg-[#18BCF2]/20 px-2.5 py-1.5 text-[11px] font-bold text-white">
-                  <span class="h-4 w-1 rounded-full bg-[#18BCF2]"></span>
-                  <span>Appearance</span>
-                </div>
-                <div class="rounded-lg bg-white/[0.03] px-2.5 py-1.5 text-[11px] text-slate-300">Living Room</div>
-                <p class="mt-1 text-[9px] font-bold uppercase tracking-wider text-slate-500">Home &amp; Safety</p>
-                <div class="rounded-lg bg-white/[0.03] px-2.5 py-1.5 text-[11px] text-slate-300">Cameras &amp; Alerts</div>
-                <div class="rounded-lg bg-white/[0.03] px-2.5 py-1.5 text-[11px] text-slate-300">Security · PIN On</div>
-              </div>
-
-              <!-- Right Visual Background Gallery -->
-              <div class="col-span-8 flex flex-col justify-between">
-                <div class="flex items-center justify-between">
-                  <div>
-                    <p class="text-sm font-bold text-white">Home Assistant Background Gallery</p>
-                    <p class="text-[10px] text-slate-400">Auto-discovered from Themes, Dashboards, HA Uploads &amp; Media folders</p>
-                  </div>
-                  <span class="hidden rounded-full bg-[#18BCF2]/20 px-2.5 py-1 text-[10px] font-semibold text-[#4CD0FA] sm:inline">Rescan</span>
-                </div>
-
-                <div class="my-auto grid grid-cols-3 gap-2.5 py-3">
-                  <div class="overflow-hidden rounded-xl border border-emerald-400/60 bg-white/[0.04] p-1.5">
-                    <img src="/images/ambient-alpine.jpg" alt="Alpine Twilight theme background" class="aspect-video w-full rounded-lg object-cover" />
-                    <p class="mt-1.5 truncate text-[10px] font-bold text-emerald-300">Alpine Twilight ✓</p>
-                    <p class="truncate text-[9px] text-slate-400">Media / wallpapers</p>
-                  </div>
-                  <div class="overflow-hidden rounded-xl border border-white/10 bg-white/[0.04] p-1.5">
-                    <img src="/images/hero-living-room.jpg" alt="Living Room backdrop" class="aspect-video w-full rounded-lg object-cover" />
-                    <p class="mt-1.5 truncate text-[10px] font-semibold text-white">Warm Dusk</p>
-                    <p class="truncate text-[9px] text-slate-400">Theme · Slate Dark</p>
-                  </div>
-                  <div class="overflow-hidden rounded-xl border border-white/10 bg-white/[0.04] p-1.5">
-                    <img src="/images/cam-front-door.jpg" alt="Garden Evening backdrop" class="aspect-video w-full rounded-lg object-cover" />
-                    <p class="mt-1.5 truncate text-[10px] font-semibold text-white">Evening Porch</p>
-                    <p class="truncate text-[9px] text-slate-400">HA Image Uploads</p>
-                  </div>
-                </div>
-
-                <div class="flex items-center justify-between text-[10px] text-slate-400">
-                  <span>Per-Dashboard Columns: Auto · 2 · 3 · 4</span>
-                  <span class="text-amber-300">Reset to Match HA</span>
-                </div>
-              </div>
-            </div>
+            <img src="/screenshots/settings.webp" srcset="/screenshots/settings.webp 1920w, /screenshots/settings@2x.webp 3840w" sizes="(min-width: 1152px) 1104px, 100vw" alt="Settings, General section with layout, text size, viewing profiles and Play/Pause shortcut" loading="lazy" decoding="async" class="h-full w-full object-cover" />
+            
           </div>
 
         </div>
@@ -658,6 +345,44 @@
           <p class="mt-4 text-sm leading-relaxed text-slate-400">
             Unlike mobile apps that live in your pocket, an Apple TV sits in the living room. HASS TV Companion blocks unlocking doors, disarming alarms, and opening garages by default—and lets you lock the app with a Keychain-backed 4-digit PIN or switch to a View-Only Guest Profile in one click.
           </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- New in 3.0 -->
+    <section id="new" class="mx-auto max-w-6xl scroll-mt-24 px-6 py-16">
+      <div class="max-w-2xl">
+        <p class="text-xs font-bold uppercase tracking-[0.18em] text-[#18BCF2]">New in 3.0</p>
+        <h2 class="mt-3 text-3xl font-bold tracking-[-0.025em] text-white sm:text-4xl">Faster from the couch.</h2>
+        <p class="mt-4 text-sm leading-relaxed text-slate-400">Version 3.0 puts the things you use most one press away, and lets Home Assistant talk back to your TV.</p>
+      </div>
+      <div class="mt-10 overflow-hidden rounded-[24px] border border-white/10 shadow-2xl">
+        <img src="/screenshots/assist.webp" srcset="/screenshots/assist.webp 1920w, /screenshots/assist@2x.webp 3840w" sizes="(min-width: 1152px) 1104px, 100vw" alt="Assist screen with suggested questions and a text field ready for Siri Remote dictation" loading="lazy" decoding="async" class="aspect-video w-full object-cover" />
+      </div>
+      <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div class="glass-panel rounded-2xl p-6">
+          <h3 class="text-base font-bold text-white">Favorites row</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-400">Long-press any tile or badge, or tap the star in More Info, to pin it. A row above your dashboard runs it with one press: toggle a light, start a scene, or run a script.</p>
+        </div>
+        <div class="glass-panel rounded-2xl p-6">
+          <h3 class="text-base font-bold text-white">Scenes on the Home Screen</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-400">Favorite scenes and scripts appear in Top Shelf, so you can set the room for movie night before opening the app.</p>
+        </div>
+        <div class="glass-panel rounded-2xl p-6">
+          <h3 class="text-base font-bold text-white">One-press Assist</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-400">Open Assist and hold the Siri Remote mic button to talk to Home Assistant right away. Play/Pause on the dashboard can open it too.</p>
+        </div>
+        <div class="glass-panel rounded-2xl p-6">
+          <h3 class="text-base font-bold text-white">Home switcher</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-400">Have more than one home? Switch servers from the dashboard Options menu.</p>
+        </div>
+        <div class="glass-panel rounded-2xl p-6">
+          <h3 class="text-base font-bold text-white">Arrange the TV layout</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-400">Long-press a room or scene to move it, hide it, or add it to Favorites. Hidden items come back with one press.</p>
+        </div>
+        <div class="glass-panel rounded-2xl p-6">
+          <h3 class="text-base font-bold text-white">Notifications on your TV</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-400">Add your Apple TV to Home Assistant from Settings. Automations can then send banners to the TV with notify.mobile_app, just like a phone.</p>
         </div>
       </div>
     </section>
