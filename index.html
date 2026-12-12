@@ -38,7 +38,6 @@
         "operatingSystem": "tvOS 26",
         "applicationCategory": "LifestyleApplication",
         "url": "https://HASSTVCompanion.delattre.me/",
-        "downloadUrl": "https://apps.apple.com/app/id6761837712",
         "image": "https://HASSTVCompanion.delattre.me/images/hero-living-room.jpg",
         "description": "Native Apple TV companion app for Home Assistant featuring authentic Lovelace and 55+ HACS cards, sub-second LiveKitWebRTC multi-camera walls, real-time Energy flow, Doorbell PiP alerts, Guest-Room security, and 100% local LAN privacy.",
         "featureList": [
@@ -50,7 +49,9 @@
           "Visual Home Assistant Theme & Media background image picker",
           "One-tap Home Assistant OAuth QR pairing and Bonjour local discovery",
           "Guest-room View-Only Mode, Unlock/Disarm protection, and Keychain-backed 4-digit App Passcode",
-          "OLED-safe Ambient Wall-Display mode and Apple TV Home Screen Top Shelf",
+          "OLED-safe Ambient Wall-Display mode and Apple TV Home Screen Top Shelf with favorite scenes",
+          "Favorites row, one-press Assist, home switcher, and arrangeable TV layout",
+          "Home Assistant notifications on Apple TV via the mobile_app integration",
           "Zero telemetry, zero cloud relay, 100% direct local Home Assistant connection"
         ],
         "offers": {
@@ -113,6 +114,7 @@
       <nav aria-label="Primary navigation" class="hidden items-center gap-7 text-sm font-medium text-slate-400 md:flex">
         <a href="#showcase" class="transition hover:text-white">Screenshots</a>
         <a href="#walkthrough" class="transition hover:text-white">Highlights</a>
+        <a href="#new" class="transition hover:text-white">New in 3.0</a>
         <a href="#cards" class="transition hover:text-white">Compatible Cards</a>
         <a href="#setup" class="transition hover:text-white">Setup</a>
         <a href="#faq" class="transition hover:text-white">FAQ</a>
@@ -122,12 +124,10 @@
 
       <a
         id="nav-download-cta"
-        href="https://apps.apple.com/app/id6761837712"
-        target="_blank"
-        rel="noopener noreferrer"
+        href="#new"
         class="inline-flex items-center gap-2 rounded-full bg-[#18BCF2] px-4 py-2 text-sm font-semibold text-[#06121A] transition hover:bg-[#4CD0FA]"
       >
-        <span>App Store</span>
+        <span>Coming soon</span>
         <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7V16" />
         </svg>
@@ -149,15 +149,13 @@
         <div class="mt-9 flex flex-wrap items-center justify-center gap-4">
           <a
             id="hero-download-cta"
-            href="https://apps.apple.com/app/id6761837712"
-            target="_blank"
-            rel="noopener noreferrer"
+            href="#new"
             class="inline-flex items-center gap-2.5 rounded-full bg-white px-7 py-3.5 text-sm font-bold text-[#090C10] transition hover:bg-slate-200"
           >
             <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.68-.83 1.14-1.99 1.01-3.15-.98.04-2.17.65-2.87 1.48-.63.72-1.18 1.9-1.03 3.03 1.1.08 2.21-.53 2.89-1.36z"/>
             </svg>
-            <span>Download for Apple TV</span>
+            <span>Coming soon to the App Store</span>
           </a>
 
           <a
@@ -658,6 +656,41 @@
           <p class="mt-4 text-sm leading-relaxed text-slate-400">
             Unlike mobile apps that live in your pocket, an Apple TV sits in the living room. HASS TV Companion blocks unlocking doors, disarming alarms, and opening garages by default—and lets you lock the app with a Keychain-backed 4-digit PIN or switch to a View-Only Guest Profile in one click.
           </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- New in 3.0 -->
+    <section id="new" class="mx-auto max-w-6xl scroll-mt-24 px-6 py-16">
+      <div class="max-w-2xl">
+        <p class="text-xs font-bold uppercase tracking-[0.18em] text-[#18BCF2]">New in 3.0</p>
+        <h2 class="mt-3 text-3xl font-bold tracking-[-0.025em] text-white sm:text-4xl">Faster from the couch.</h2>
+        <p class="mt-4 text-sm leading-relaxed text-slate-400">Version 3.0 puts the things you use most one press away, and lets Home Assistant talk back to your TV.</p>
+      </div>
+      <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div class="glass-panel rounded-2xl p-6">
+          <h3 class="text-base font-bold text-white">Favorites row</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-400">Long-press any tile or badge, or tap the star in More Info, to pin it. A row above your dashboard runs it with one press: toggle a light, start a scene, or run a script.</p>
+        </div>
+        <div class="glass-panel rounded-2xl p-6">
+          <h3 class="text-base font-bold text-white">Scenes on the Home Screen</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-400">Favorite scenes and scripts appear in Top Shelf, so you can set the room for movie night before opening the app.</p>
+        </div>
+        <div class="glass-panel rounded-2xl p-6">
+          <h3 class="text-base font-bold text-white">One-press Assist</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-400">Open Assist and hold the Siri Remote mic button to talk to Home Assistant right away. Play/Pause on the dashboard can open it too.</p>
+        </div>
+        <div class="glass-panel rounded-2xl p-6">
+          <h3 class="text-base font-bold text-white">Home switcher</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-400">Have more than one home? Switch servers from the dashboard Options menu.</p>
+        </div>
+        <div class="glass-panel rounded-2xl p-6">
+          <h3 class="text-base font-bold text-white">Arrange the TV layout</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-400">Long-press a room or scene to move it, hide it, or add it to Favorites. Hidden items come back with one press.</p>
+        </div>
+        <div class="glass-panel rounded-2xl p-6">
+          <h3 class="text-base font-bold text-white">Notifications on your TV</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-400">Add your Apple TV to Home Assistant from Settings. Automations can then send banners to the TV with notify.mobile_app, just like a phone.</p>
         </div>
       </div>
     </section>
