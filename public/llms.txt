@@ -6,11 +6,12 @@
 - **App Store:** https://apps.apple.com/app/id6761837712
 - **Platform:** Apple TV 4K / HD (tvOS 26+)
 - **Privacy Policy:** https://HASSTVCompanion.delattre.me/privacy.html
+- **Support:** https://HASSTVCompanion.delattre.me/support.html
 - **Terms & Conditions:** https://HASSTVCompanion.delattre.me/terms.html
 
 ## Core Capabilities
 
-1. **Authentic Home Assistant Lovelace & 50+ HACS Cards**
+1. **Authentic Home Assistant Lovelace & 55+ HACS Cards**
    - Renders native `sections` (12-column grid), `masonry`, `panel`, and `sidebar` Lovelace views with Home Assistant server themes, authenticated wallpapers, and view badges.
    - Dedicated native renderers for Mushroom (all 16 cards), Bubble Card (sliders, sub-buttons, popups), Button Card (JavaScript template evaluation), Power Flow Card Plus, Mini Media Player, Vacuum Card, Timer Bar Card, Auto-Entities, Battery State Card, Trash Card, Sun/Moon Card, Weather Radar, ApexCharts, and Mini Graph Card.
 
@@ -33,3 +34,7 @@
 - **Zero Telemetry & Zero Analytics:** HASS TV Companion collects no personal data, usage metrics, crash reports, or advertising identifiers.
 - **Direct Local Connection:** Connects directly from your Apple TV to your own Home Assistant server over your local network or your configured remote URL.
 - **Secure On-Device Storage:** Access tokens are stored exclusively in the Apple TV Keychain.
+
+## Affiliation
+
+- HASS TV Companion is an independent app. It is not affiliated with or endorsed by Home Assistant, Nabu Casa, or the Open Home Foundation.
