@@ -72,6 +72,7 @@ const COMPATIBLE_CARDS = [
   { yaml: 'weather-forecast', img: 'weather-forecast', name: 'Weather Forecast', category: 'weather', desc: 'Current conditions with daily, hourly, and day/night forecasts.' },
   { yaml: 'gauge', name: 'Gauge Card', category: 'core', desc: 'Color-segmented circular arc gauge with severity thresholds.' },
   { yaml: 'glance', name: 'Glance Card', category: 'core', desc: 'Compact multi-column status overview for sensors and switches.' },
+  { yaml: 'badges', wide: true, img: 'badges', variants: true, name: 'View Badges', category: 'core', desc: 'Entity, state-label and template badges across the top of a view, with live states.' },
   { yaml: 'heading', name: 'Section Heading', category: 'core', desc: 'Lovelace Sections headers with interactive entity badges.' },
   { yaml: 'area', name: 'Area Card', category: 'core', desc: 'Room summary with live climate sensors and quick navigation.' },
   { yaml: 'picture-entity', name: 'Picture / Picture Entity', category: 'cameras', desc: 'Live camera snapshots and authenticated Home Assistant artwork.' },
