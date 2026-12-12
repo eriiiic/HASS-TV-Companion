@@ -1,6 +1,6 @@
 # HATV card screenshots
 
-Tight crops taken from 3840×2160 Apple TV 4K simulator captures of HATV `main`. "Sample" means the built-in Try Sample Home; "Real" means a real Home Assistant setup, which has no private details in these crops.
+Tight crops taken from 3840×2160 Apple TV 4K simulator captures of HASS TV Companion `main`. Files ending in `-dark` or `-light` show the Settings › Appearance › Card Style option. "Sample" means the built-in Try Sample Home; "Real" means a real Home Assistant setup, which has no private details in these crops.
 
 | File | Card type | Source |
 | --- | --- | --- |
@@ -17,5 +17,16 @@ Tight crops taken from 3840×2160 Apple TV 4K simulator captures of HATV `main`.
 | `energy-usage-chart.png` | Energy tab hourly usage chart with peak and average | Real |
 | `energy-live-consumers.png` | Energy tab "Drawing Power Right Now" live consumers | Real |
 | `energy-device-ranking.png` | Energy tab per-device kWh ranking | Real |
+| `favorites-row-dark.png`, `-light` | Favourites row (scene, light, thermostat, lock) | Sample |
+| `scenes-dark.png`, `-light` | Scene buttons | Sample |
+| `entities-dark.png`, `-light` | `entities` card (climate sensors) | Sample |
+| `sensor-graph-dark.png`, `-light` | `sensor` card with history graph | Sample |
+| `thermostat-dark.png`, `-light` | `thermostat` card | Sample |
+| `media-control-dark.png`, `-light` | `media-control` (fictional show) | Sample |
+| `security-tiles-dark.png`, `-light` | Lock, garage and alarm tiles | Sample |
+| `room-summary-dark.png`, `-light` | Room summary cards with climate, status chips and actions (room photo blurred) | Real |
+| `camera-card.png` | Advanced camera card with Live and Mosaic controls (feed blurred) | Real |
+| `energy-kpis.png` | Energy live power, consumption, grid and cost (€) | Real |
+| `energy-power-flow.png` | Energy distribution flow, self-sufficiency and grid balance | Real |
 
-Coming after the next app fix build: room summary card, badges strip, the real weather card, the energy KPI row and Power Flow, and the camera card (blurred). The current build shows raw values or truncation on those.
+Not included yet: the badges strip and the real weather card. They still show raw attribute text ("options, device_class") in this build.
