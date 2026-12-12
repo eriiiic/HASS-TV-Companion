@@ -61,13 +61,14 @@ if (timerEl) {
 
 const COMPATIBLE_CARDS = [
   // Core Lovelace
-  { yaml: 'tile', img: 'light-tile', name: 'Tile Card', category: 'core', desc: 'Native icon tiles with inline features, color accents, and live timer countdowns.' },
-  { yaml: 'entities', name: 'Entities Card', category: 'core', desc: 'Multi-row entity list with interactive toggles, states, and secondary info.' },
+  { yaml: 'tile', wide: true, img: 'security-tiles', variants: true, name: 'Tile Card', category: 'core', desc: 'Native icon tiles with inline features, color accents, and live timer countdowns.' },
+  { yaml: 'entities', img: 'entities', variants: true, name: 'Entities Card', category: 'core', desc: 'Multi-row entity list with interactive toggles, states, and secondary info.' },
   { yaml: 'entity', name: 'Entity & Statistic', category: 'core', desc: 'Big-number hero state and long-term recorder statistics.' },
+  { yaml: 'sensor', img: 'sensor-graph', variants: true, name: 'Sensor Card', category: 'core', desc: 'Big current value with a smooth history graph.' },
   { yaml: 'button', name: 'Button Card', category: 'core', desc: 'Large tactile Apple TV action buttons with tap & hold actions.' },
-  { yaml: 'thermostat', img: 'climate-thermostat', name: 'Thermostat Dial', category: 'core', desc: 'Interactive climate dial with target temperature, HVAC mode, and presets.' },
+  { yaml: 'thermostat', img: 'thermostat', variants: true, name: 'Thermostat Dial', category: 'core', desc: 'Interactive climate dial with target temperature, HVAC mode, and presets.' },
   { yaml: 'light', name: 'Light Card', category: 'core', desc: 'Circular brightness arc with one-tap toggle and More Info color controls.' },
-  { yaml: 'media-control', name: 'Media Control', category: 'core', desc: 'Artwork-tinted media card with transport, power, and volume controls.' },
+  { yaml: 'media-control', wide: true, img: 'media-control', variants: true, name: 'Media Control', category: 'core', desc: 'Artwork-tinted media card with transport, power, and volume controls.' },
   { yaml: 'weather-forecast', img: 'weather-forecast', name: 'Weather Forecast', category: 'weather', desc: 'Current conditions with daily, hourly, and day/night forecasts.' },
   { yaml: 'gauge', name: 'Gauge Card', category: 'core', desc: 'Color-segmented circular arc gauge with severity thresholds.' },
   { yaml: 'glance', name: 'Glance Card', category: 'core', desc: 'Compact multi-column status overview for sensors and switches.' },
@@ -105,8 +106,8 @@ const COMPATIBLE_CARDS = [
   // Energy & Power Flow
   { yaml: 'custom:power-flow-card-plus', name: 'Power Flow Card Plus', category: 'energy', desc: 'Animated live Watt flow conduits between Solar, Grid, Battery, and Home.' },
   { yaml: 'custom:energy-flow-card-plus', name: 'Energy Flow Card Plus', category: 'energy', desc: 'Animated daily kWh distribution flow with tap-to-More-Info nodes.' },
-  { yaml: 'energy-distribution', name: 'HA Energy Distribution', category: 'energy', desc: 'Native Home Assistant Solar, Grid, Battery, and Home energy graph.' },
-  { yaml: 'energy-usage-graph', img: 'energy-usage-chart', name: 'Energy Usage Graph', category: 'energy', desc: 'Stacked Grid + Self-Consumed Solar vs Returned kWh Swift Chart.' },
+  { yaml: 'energy-distribution', wide: true, img: 'energy-power-flow', name: 'HA Energy Distribution', category: 'energy', desc: 'Native Home Assistant Solar, Grid, Battery, and Home energy graph.' },
+  { yaml: 'energy-usage-graph', wide: true, img: 'energy-usage-chart', name: 'Energy Usage Graph', category: 'energy', desc: 'Stacked Grid + Self-Consumed Solar vs Returned kWh Swift Chart.' },
   { yaml: 'energy-solar-graph', name: 'Solar, Gas & Water Graphs', category: 'energy', desc: 'Dedicated resource bar charts for solar, gas, and water.' },
   { yaml: 'energy-devices-graph', img: 'energy-device-ranking', name: 'Individual Devices Energy', category: 'energy', desc: 'Ranked kWh consumption bars per device.' },
   { yaml: 'energy-sources-table', name: 'Energy Sources Table', category: 'energy', desc: 'Per-source totals with tariff cost and drill-down.' },
@@ -134,7 +135,7 @@ const COMPATIBLE_CARDS = [
   { yaml: 'custom:timer-bar-card', name: 'Timer Bar Card', category: 'hacs', desc: 'Live 1-second draining progress bar with Start/Pause/Cancel.' },
   { yaml: 'custom:battery-state-card', name: 'Battery State Card', category: 'hacs', desc: 'Lowest-first sorted battery health list with low-battery alerts.' },
   { yaml: 'custom:trash-card', name: 'Trash & Atomic Calendar', category: 'hacs', desc: 'Color-coded waste pickup and agenda countdown badges.' },
-  { yaml: 'custom:room-summary-card', name: 'Room Summary Card', category: 'hacs', desc: 'Compact room tile with climate sensors and subview navigation.' },
+  { yaml: 'custom:room-summary-card', img: 'room-summary', variants: true, name: 'Room Summary Card', category: 'hacs', desc: 'Compact room tile with climate sensors and subview navigation.' },
   { yaml: 'custom:better-thermostat-ui-card', name: 'Better & Simple Thermostat', category: 'hacs', desc: 'Enhanced climate dial with preset mode selectors.' },
   { yaml: 'custom:bar-card', name: 'Bar Card & Stack-In-Card', category: 'hacs', desc: 'Horizontal level bars, layout-card, mod-card, and stack-in-card.' },
   { yaml: 'custom:hue-like-light-card', name: 'Hue-Like Light & WashData', category: 'hacs', desc: 'Dedicated Hue-style light control and appliance cycle hero cards.' },
@@ -147,6 +148,8 @@ const cardsCountEl = document.getElementById('cards-visible-count');
 
 let activeCardCategory = 'all';
 let cardQuery = '';
+let cardStyle = 'dark';
+const cardStyleButtons = Array.from(document.querySelectorAll('[data-card-style]'));
 
 function renderCards() {
   if (!cardsGrid) return;
@@ -171,8 +174,8 @@ function renderCards() {
   cardsGrid.innerHTML = ordered
     .map(
       (c) => `
-      <article class="${c.img ? '' : ''}rounded-2xl border border-white/[0.08] bg-white/[0.03] p-5 transition hover:border-white/[0.16] hover:bg-white/[0.055]">
-        ${c.img ? `<div class="mb-4 flex h-44 items-center justify-center overflow-hidden rounded-xl bg-[#0d1117] p-2"><img src="/screenshots/cards/${c.img}.webp" alt="${c.name} as rendered by HASS TV Companion on Apple TV" loading="lazy" decoding="async" class="max-h-full max-w-full rounded-lg object-contain" /></div>` : ''}
+      <article class="${c.wide && c.img ? 'sm:col-span-2 lg:col-span-3 ' : ''}rounded-2xl border border-white/[0.08] bg-white/[0.03] p-5 transition hover:border-white/[0.16] hover:bg-white/[0.055]">
+        ${c.img ? `<div class="mb-4 flex ${c.wide ? 'min-h-24' : 'h-44'} items-center justify-center overflow-hidden rounded-xl bg-[#0d1117] p-2"><img src="/screenshots/cards/${c.variants ? `${c.img}-${cardStyle}` : c.img}.webp" alt="${c.name} as rendered by HASS TV Companion on Apple TV" loading="lazy" decoding="async" class="max-h-full max-w-full rounded-lg object-contain" /></div>` : ''}
         <div class="flex items-start justify-between gap-2">
           <h3 class="text-sm font-bold text-white">${c.name}</h3>
           <span class="shrink-0 rounded-md bg-emerald-500/12 px-2 py-0.5 text-[10px] font-semibold text-emerald-300">Native</span>
@@ -188,6 +191,14 @@ cardFilterButtons.forEach((btn) => {
   btn.addEventListener('click', () => {
     activeCardCategory = btn.dataset.cardFilter;
     cardFilterButtons.forEach((b) => b.setAttribute('aria-selected', String(b === btn)));
+    renderCards();
+  });
+});
+
+cardStyleButtons.forEach((btn) => {
+  btn.addEventListener('click', () => {
+    cardStyle = btn.dataset.cardStyle;
+    cardStyleButtons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
     renderCards();
   });
 });

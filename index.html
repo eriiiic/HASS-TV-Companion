@@ -360,7 +360,8 @@
         <img src="/screenshots/assist.webp" srcset="/screenshots/assist.webp 1920w, /screenshots/assist@2x.webp 3840w" sizes="(min-width: 1152px) 1104px, 100vw" alt="Assist screen with suggested questions and a text field ready for Siri Remote dictation" loading="lazy" decoding="async" class="aspect-video w-full object-cover" />
       </div>
       <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        <div class="glass-panel rounded-2xl p-6">
+        <div class="glass-panel rounded-2xl p-6 sm:col-span-2 lg:col-span-3">
+          <img src="/screenshots/cards/favorites-row-dark.webp" alt="Favorites row with a scene, a light, a thermostat and a lock" loading="lazy" decoding="async" class="mb-4 w-full rounded-xl" />
           <h3 class="text-base font-bold text-white">Favorites row</h3>
           <p class="mt-2 text-sm leading-relaxed text-slate-400">Long-press any tile or badge, or tap the star in More Info, to pin it. A row above your dashboard runs it with one press: toggle a light, start a scene, or run a script.</p>
         </div>
@@ -422,10 +423,17 @@
           <button type="button" role="tab" aria-selected="false" data-card-filter="hacs" class="tab-btn cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-semibold transition">Community HACS</button>
         </div>
 
-        <p id="cards-visible-count" class="font-mono text-xs text-slate-400"></p>
+        <div class="flex items-center gap-4">
+          <div class="flex items-center gap-1 rounded-full border border-white/10 bg-white/[0.03] p-1 text-xs font-semibold" role="group" aria-label="Card Style">
+            <span class="px-2 text-slate-400">Card Style</span>
+            <button type="button" data-card-style="dark" aria-pressed="true" class="tab-btn cursor-pointer rounded-full px-3 py-1 transition">Dark</button>
+            <button type="button" data-card-style="light" aria-pressed="false" class="tab-btn cursor-pointer rounded-full px-3 py-1 transition">Light</button>
+          </div>
+          <p id="cards-visible-count" class="font-mono text-xs text-slate-400"></p>
+        </div>
       </div>
 
-      <div id="cards-grid" class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
+      <div id="cards-grid" class="mt-6 grid grid-flow-row-dense gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
     </section>
 
     <!-- 3-Step Setup -->
