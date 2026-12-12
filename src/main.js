@@ -29,22 +29,6 @@ tabs.forEach((btn) => {
   btn.addEventListener('click', () => selectScreen(btn.dataset.screenTab));
 });
 
-// Automatically load real Xcode tvOS Simulator screenshots if dropped into /screenshots/<key>.png
-panels.forEach((panel) => {
-  const key = panel.dataset.screenPanel;
-  const img = panel.querySelector('img[data-real-screenshot]');
-  const fallback = panel.querySelector('[data-interactive-ui]');
-  if (!img || !fallback) return;
-
-  const probe = new Image();
-  probe.onload = () => {
-    img.src = `/screenshots/${key}.png`;
-    img.classList.remove('hidden');
-    fallback.classList.add('hidden');
-  };
-  probe.src = `/screenshots/${key}.png`;
-});
-
 // Interactive micro-controls inside the Dashboard preview
 const lightToggle = document.getElementById('demo-light-toggle');
 const lightStatus = document.getElementById('demo-light-status');
